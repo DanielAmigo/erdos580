@@ -1,0 +1,61 @@
+import Erdos580
+
+-- Classic graph theory building blocks
+#print axioms Erdos548.tree_free_edge_bound
+#print axioms Erdos548.erdos_548
+#print axioms Erdos580.Cycles.erdos_gallai_cycles
+#print axioms Erdos580.Cycles.proper_cycle_of_cycle_chord
+#print axioms Erdos580.Cycles.proper_cycle_of_hamiltonian_edges
+
+-- Diameter <= 5 (Piguet–Stein)
+#print axioms Erdos580.erdos_580_diam_le_three
+#print axioms Erdos580.erdos_580_diam_le_four
+#print axioms Erdos580.Diam5.piguet_stein_diam_le_five
+#print axioms Erdos580.Diam5.erdos_580_diam_le_five
+
+-- Paths & path-plus-star (Bazgan–Li–Woźniak)
+#print axioms Erdos580.Paths.erdos_580_path_plus_star
+#print axioms Erdos580.Paths.erdos_580_all_paths
+#print axioms Erdos580.Paths.erdos_580_le_17
+
+-- Infinite families via Erdős–Sós + bipartite peeling
+#print axioms Erdos580.Infinite.erdos_580_at_most_five_internal
+#print axioms Erdos580.Infinite.erdos_580_diam6_caterpillars
+#print axioms Erdos580.Infinite.erdos_580_bipartite_leaf_bound
+#print axioms Erdos580.Infinite.erdos_580_many_leaves
+#print axioms Erdos580.Infinite.erdos_580_at_most_six_internal
+#print axioms Erdos580.Infinite.erdos_580_le_19
+
+-- Spiders via long cycles + unconditional n <= 21
+#print axioms Erdos580.Spiders.spider_two_of_proper_cycle
+#print axioms Erdos580.Spiders.spider_two_of_hamiltonian_cycle
+#print axioms Erdos580.Spiders.spider_three_of_cycle
+#print axioms Erdos580.Spiders.erdos_580_spider_two_sublinear
+#print axioms Erdos580.Spiders.erdos_580_spider_three_sublinear
+#print axioms Erdos580.Spiders.erdos_580_le_21
+
+-- FormalConjectures PR #7133 exact-statement bridges
+#print axioms Erdos580.Infinite.komlos_sos_fc_diam_le_five
+#print axioms Erdos580.Infinite.erdos_580_fc_at_most_six_internal
+#print axioms Erdos580.Infinite.erdos_580_fc_many_leaves
+#print axioms Erdos580.Infinite.erdos_580_fc_le_19
+#print axioms Erdos580.Spiders.erdos_580_fc_le_21
+
+-- Piguet–Stein (2008) two-star caterpillars, Ramsey tree bound, and C4-free theorem
+#print axioms Erdos580.Caterpillars.piguet_stein_two_star_even_of_path
+#print axioms Erdos580.Caterpillars.erdos_580_two_star_caterpillar_even
+#print axioms Erdos580.Caterpillars.piguet_stein_two_star_odd_of_path
+#print axioms Erdos580.Caterpillars.piguet_stein_two_star_caterpillars_of_path
+#print axioms Erdos580.Caterpillars.piguet_stein_ramsey_diam_le_five
+#print axioms Erdos580.Caterpillars.erdos_580_c4_free
+#print axioms Erdos580.Caterpillars.erdos_580_fc_c4_free
+
+-- Kopylov (1977) theorem, sharpened chord lemma, and unconditional n <= 23 (100% kernel)
+#print axioms Erdos580.Cycles.non_diagonal_cycle_of_even_edges
+#print axioms Erdos580.Kopylov.kopylov_2connected_no_C7
+#print axioms Erdos580.Kopylov.dirac_6_hamiltonian
+#print axioms Erdos580.Kopylov.eleven_vertex_no_C7_structure
+#print axioms Erdos580.Order23.embed_spider_235_of_two_C6
+#print axioms Erdos580.Order23.embed_spider_334_of_two_C6
+#print axioms Erdos580.Order23.erdos_580_le_23
+#print axioms Erdos580.Order23.erdos_580_fc_le_23

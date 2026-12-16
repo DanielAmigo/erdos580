@@ -1,0 +1,8 @@
+erdos580
+Copyright 2026 Daniel Amigo
+
+This product includes software adapted from:
+
+- tadamcz/erdos548 (https://github.com/tadamcz/erdos548, commit 4d1fc53)
+  Licensed under the Apache License, Version 2.0.
+  Adapted in `Erdos580/Erdos548TreeBound.lean` for Lean 4.33.1 / Mathlib v4.33.1.
