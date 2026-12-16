@@ -4,7 +4,7 @@ A structural **Lean 4** (`v4.33.1` + Mathlib `v4.33.1`) formalization of general
 
 - **100% Lean 4 kernel verified:** 0 `sorry`, 0 `native_decide`, 0 external SAT/LRAT checkers.
 - **Standard axioms only:** every public theorem depends strictly on `[propext, Classical.choice, Quot.sound]`.
-- **15,546 lines** across 14 modules (**44 audited public theorems**) with targeted Mathlib imports.
+- **17,671 lines** across 15 modules (**50 audited public theorems**) with targeted Mathlib imports.
 
 ---
 
@@ -30,6 +30,8 @@ A structural **Lean 4** (`v4.33.1` + Mathlib `v4.33.1`) formalization of general
 | `Erdos580.Cycles.non_diagonal_cycle_of_even_edges` | `Erdos580/ErdosGallaiCycles.lean` | Non-diagonal chord on even cycles: a Hamiltonian graph on even $c \ge 6$ vertices with $e(G) > c + c/2$ contains a proper cycle of length $c/2 + 2 \le c' < c$. |
 | `Erdos580.Kopylov.kopylov_2connected_no_C7` | `Erdos580/Kopylov.lean` | **Kopylov's theorem (1977) for circumference $\le 6$ (all $N \ge 7$):** every 2-connected graph on $N \ge 7$ vertices with no cycle of length $\ge 7$ satisfies $2e(G) \le 6N - 12$ ($e(G) \le 3N - 6$), proved via 7-closure and 3-/2-disintegration (Ruth Luo). |
 | `Erdos580.Kopylov.dirac_6_hamiltonian` / `eleven_vertex_no_C7_structure` | `Erdos580/Kopylov.lean` | **Dirac on 6 vertices & exact 11-vertex structure without $C_{\ge 7}$:** every 11-vertex graph with $e(G) \ge 28$ and no $C_{\ge 7}$ has a cut-vertex $v$ and two disjoint 5-sets with $C_6$ cycles sharing $v$. |
+| `Erdos580.KopylovGeneral.kopylov_path_cycle_general` | `Erdos580/KopylovGeneral.lean` | **General Kopylov Path-to-Cycle Lemma (1977):** in any 2-connected graph, a simple path $P$ of length $m \ge 2$ with endpoint neighbor sets $A, B$ on $P$ yields a simple cycle of length $\ge \min(m+1, |A|+|B|)$, proved via minimal bridge chains (vines). |
+| `Erdos580.KopylovGeneral.kopylov_2connected_no_C4` / `kopylov_2connected_general` / `kopylov_2connected_edges` | `Erdos580/KopylovGeneral.lean` | **General Kopylov's Theorem (1977) for ALL circumferences $c \ge 3$ ($k \ge 4$) and orders $N \ge k$:** every 2-connected graph on $N \ge k \ge 5$ vertices with no cycle of length $\ge k$ satisfies $e(G) \le \max\big(f(N, k, 2),\, f(N, k, \lfloor (k-1)/2 \rfloor)\big)$ where $f(N, k, a) = \binom{k-a}{2} + a(N-k+a)$, plus explicit $C_{\ge 8}$-free (`kopylov_2connected_no_C8`) and $C_{\ge 9}$-free (`kopylov_2connected_no_C9`) corollaries. |
 
 ### 2. Infinite Families (Valid for All $n$)
 
@@ -89,6 +91,7 @@ Erdos580.lean (root)
 │                           ├── Erdos580/InfiniteFamilies.lean (809 lines) — ≤ 6 internal, many leaves, n ≤ 19, FC bridges
 │                           └── Erdos580/ErdosGallaiCycles.lean (632 lines) — Erdős–Gallai + chord splitting + non-diagonal chords
 │                               ├── Erdos580/Kopylov.lean (2225 lines) — Kopylov (c = 6), Dirac on 6 vertices, 11-vertex structure
+│                               │   └── Erdos580/KopylovGeneral.lean (2125 lines) — General Kopylov (1977) for all c ≥ 3, minimal bridge chains (vines), C≥8 / C≥9 corollaries
 │                               └── Erdos580/Spiders.lean (2309 lines) — Spiders T(2,b,d), T(3,b,d), n ≤ 21, FC bridge
 │                                   ├── Erdos580/Order23.lean (1472 lines) — All m = 11 cases via Kopylov + n ≤ 23 + FC bridge
 │                                   └── Erdos580/CaterpillarsAndRamsey.lean (1125 lines) — Two-star caterpillars, Ramsey r(T₁,T₂) ≤ k+m, C₄-free
@@ -108,7 +111,7 @@ lake exe cache get
 # Build the entire library
 lake build
 
-# Audit axioms of all 44 public theorems
+# Audit axioms of all 50 public theorems
 lake env lean scripts/verify_axioms.lean
 ```
 

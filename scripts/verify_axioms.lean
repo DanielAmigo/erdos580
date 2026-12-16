@@ -59,3 +59,11 @@ import Erdos580
 #print axioms Erdos580.Order23.embed_spider_334_of_two_C6
 #print axioms Erdos580.Order23.erdos_580_le_23
 #print axioms Erdos580.Order23.erdos_580_fc_le_23
+
+-- General Kopylov (1977) theorem for all circumferences c >= 3 (k >= 4) and orders N >= k
+#print axioms Erdos580.KopylovGeneral.kopylov_path_cycle_general
+#print axioms Erdos580.KopylovGeneral.kopylov_2connected_no_C4
+#print axioms Erdos580.KopylovGeneral.kopylov_2connected_general
+#print axioms Erdos580.KopylovGeneral.kopylov_2connected_edges
+#print axioms Erdos580.KopylovGeneral.kopylov_2connected_no_C8
+#print axioms Erdos580.KopylovGeneral.kopylov_2connected_no_C9

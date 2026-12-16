@@ -9,4 +9,5 @@ import Erdos580.ErdosGallaiCycles
 import Erdos580.Spiders
 import Erdos580.CaterpillarsAndRamsey
 import Erdos580.Kopylov
+import Erdos580.KopylovGeneral
 import Erdos580.Order23
