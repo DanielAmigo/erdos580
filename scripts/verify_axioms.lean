@@ -119,3 +119,5 @@ import Erdos580
 #print axioms Erdos580.Order28.outer_degree
 #print axioms Erdos580.Order28.erdos_580_fc_255
 #print axioms Erdos580.Order28.erdos_580_fc_except_four
+#print axioms Erdos580.Order28.five_degrees
+#print axioms Erdos580.Order28.partition_of_missing

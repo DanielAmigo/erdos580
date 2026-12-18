@@ -189,6 +189,28 @@ and `decide +kernel` checks the data in Lean. The generator is outside
 the trusted proof.
 
 
+## Color classes of a four-leaf core
+
+[Order28Partition.lean](Erdos580/Order28Partition.lean) proves
+`partition_of_missing` for orders 28 and 29. A missing four-leaf tree
+would have two leaves of each color. Its internal tree has color classes
+of sizes four and five. Each internal-tree leaf needs a distinct original
+leaf of the opposite color as a neighbor, so each class contains at most
+two internal-tree leaves. The five degrees on the larger side sum to
+eight, forcing the sequence $1,1,2,2,2$.
+
+The following enumeration is implemented in `python scripts/check_order28.py`.
+Remove the two leaves on the larger side and replace each remaining
+degree-two vertex of that side by an edge between its neighbors. This
+gives a tree on four labeled vertices. Each of the 16 trees has ten
+unordered choices of attachment points for the two leaves, allowing
+repetition. Four choices leave three leaves on the smaller side.
+The remaining 156 placements produce exactly the path and the eight
+patterns above. These placements count labeled configurations of the
+core, independently of the enumeration of 13-vertex trees below.
+The reduction to the degree sequence is formalized. The enumeration
+from that sequence still needs a Lean proof.
+
 ## Exploratory enumeration
 
 Run `python scripts/check_order13.py` from the repository root. The script
