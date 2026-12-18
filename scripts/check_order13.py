@@ -35,6 +35,8 @@ def check(trees, k):
     counts = Counter()
     short = 0
     covered = []
+    paths = 0
+    four_leaf_cores = Counter()
     for t in trees:
         ls = leaves(t)
         if not 3 <= len(ls) <= 5:
@@ -62,9 +64,18 @@ def check(trees, k):
                 covered.append((a, b, d))
         vs = [v for v in range(13) if v not in ls]
         core = [(vs.index(i), vs.index(j)) for i, j in t if i in vs and j in vs]
-        counts[f, e, canonical(core)] += 1
+        key = canonical(core)
+        counts[f, e, key] += 1
+        if k == 14 and len(ls) == 4:
+            if len(leaves(core)) == 2:
+                paths += 1
+            else:
+                four_leaf_cores[key] += 1
     survivors = sum(counts.values())
-    print(k, survivors + short, short, survivors, len(counts), survivors - len(covered))
+    print(k, survivors + short, short, survivors, len(counts), survivors - len(covered) - paths)
+    if paths:
+        print("  Additional path cores covered in Lean", paths)
+        print("  Remaining four-leaf trees by core", sorted(four_leaf_cores.values()))
     if covered:
         print("  Additional spiders covered in Lean", sorted(covered))
 

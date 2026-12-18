@@ -104,3 +104,5 @@ import Erdos580
 #print axioms Erdos580.Order28.erdos_580_fc_even_short
 #print axioms Erdos580.Order28.cycle_eight
 #print axioms Erdos580.Order28.erdos_580_fc_arm_three
+#print axioms Erdos580.Order28.path_nine
+#print axioms Erdos580.Order28.erdos_580_fc_path_core

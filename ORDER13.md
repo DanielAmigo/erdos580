@@ -119,6 +119,19 @@ neighbors in $U$ and must meet the cycle. No two of those six vertices
 can be adjacent, as that would give the required path. This forces at
 least 42 edges to the cycle plus its eight edges, exceeding 49.
 
+## Six caterpillars for orders 28 and 29
+
+[Order28Path.lean](Erdos580/Order28Path.lean) proves that a graph of
+order 14 with at least 45 edges contains a path on nine vertices.
+Start from the cycle of length at least 8. A longer cycle already
+contains the path. An 8-cycle must have an edge to an outside vertex
+because otherwise there are at most $\binom{8}{2}+\binom{6}{2}=43$
+edges. Append this edge to a path around the cycle.
+
+The theorem `erdos_580_fc_path_core` applies this result to the normalized
+high-degree set. Every tree whose internal vertices embed into the
+nine-vertex path is covered.
+
 ## Exploratory enumeration
 
 Run `python scripts/check_order13.py` from the repository root. The script
@@ -131,13 +144,12 @@ tree and the lower bound on $e$.
 | Host order | After numerical filters | Short arm removed | After both filters | Core and bound pairs | Still unresolved here |
 |---|---|---|---|---|---|
 | 26–27 | 110 | 5 | 105 | 40 | 105 |
-| 28–29 | 37 | 5 | 32 | 16 | 28 |
+| 28–29 | 37 | 5 | 32 | 16 | 22 |
 | 30–31 | 12 | 5 | 7 | 7 | 0 |
 
-For orders 28 and 29, the 28 remaining types comprise the spiders
-$(2,3,7)$, $(2,5,5)$ and $(4,4,4)$ and 25 four-leaf trees. The latter
-have nine different internal trees on nine vertices. Six have a path as
-their internal tree.
+For orders 28 and 29, the 22 remaining types comprise the spiders
+$(2,3,7)$, $(2,5,5)$ and $(4,4,4)$ and 19 four-leaf trees. The latter
+have eight different internal trees on nine vertices.
 
 The seven trees in the last row are all covered by the proof above.
 Lean uses none of the Python output. Passing the filters gives no evidence

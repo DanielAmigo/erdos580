@@ -16,4 +16,5 @@ import Erdos580.Quadratic
 import Erdos580.Order13
 import Erdos580.Order28
 import Erdos580.Order28Three
+import Erdos580.Order28Path
 import Erdos580.Order30
