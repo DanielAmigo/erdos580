@@ -14,9 +14,27 @@ def trees13():
     return trees.values()
 
 
+def arms(tree, degree):
+    """Distances from the unique branching vertex in a three-leaf tree."""
+    center, = [v for v, d in degree.items() if d == 3]
+    adj = [[] for _ in degree]
+    for i, j in tree:
+        adj[i].append(j)
+        adj[j].append(i)
+    lengths = []
+    for v in adj[center]:
+        previous, length = center, 1
+        while degree[v] == 2:
+            w, = [u for u in adj[v] if u != previous]
+            previous, v, length = v, w, length + 1
+        lengths.append(length)
+    return tuple(sorted(lengths))
+
+
 def check(trees, k):
     counts = Counter()
     short = 0
+    covered = []
     for t in trees:
         ls = leaves(t)
         if not 3 <= len(ls) <= 5:
@@ -37,15 +55,22 @@ def check(trees, k):
         if len(ls) == 3 and any({deg[i], deg[j]} == {1, 3} for i, j in t):
             short += 1
             continue
+        if len(ls) == 3:
+            a, b, d = arms(t, deg)
+            even_short = a == 2 and b % 2 == d % 2 == 0
+            if k == 15 or (k == 14 and (even_short or a == 3)):
+                covered.append((a, b, d))
         vs = [v for v in range(13) if v not in ls]
         core = [(vs.index(i), vs.index(j)) for i, j in t if i in vs and j in vs]
         counts[f, e, canonical(core)] += 1
-    print(k, sum(counts.values()) + short, short, sum(counts.values()), len(counts))
-    return sum(counts.values()), len(counts)
+    survivors = sum(counts.values())
+    print(k, survivors + short, short, survivors, len(counts), survivors - len(covered))
+    if covered:
+        print("  Additional spiders covered in Lean", sorted(covered))
 
 
 if __name__ == "__main__":
     trees = trees13()
-    print("k  numerical  short-arm  remaining  core/bound")
+    print("k  numerical  short-arm  preliminary  core/bound  remaining")
     for k in range(13, 16):
         check(trees, k)

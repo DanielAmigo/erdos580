@@ -56,16 +56,15 @@ lemma embed_T_of_core_in_L {k m : ℕ} (hmk : m ≤ k) (hk1 : 1 ≤ k)
     have hdeg := hL_deg (φ (parent w)) hφ_inL
     omega
 
-/-- Helper: in any spider `T(a, b, d)` with `2 ≤ a, 2 ≤ b, 2 ≤ d`, the internal core `K`
-    (vertices of degree `≥ 2`) is precisely `V(T) \ {p₁ a, p₂ b, p₃ d}`, and any embedding of
-    the 3-branch spider `S(a - 1, b - 1, d - 1)` into `H[L]` extends to `T.IsContained H`! -/
-lemma embed_spider_of_internal_in_L {k m a b d : ℕ}
+/-- Only the three parents of the final leaves need high degree. -/
+lemma embed_spider_of_parents_in_L {k m a b d : ℕ}
     (ha2 : 2 ≤ a) (hb2 : 2 ≤ b) (hd2 : 2 ≤ d) (hmk : m ≤ k) (_hk1 : 1 ≤ k)
     (H : SimpleGraph (Fin (2 * k))) (L : Finset (Fin (2 * k)))
     (hL_deg : ∀ v ∈ L, (H.neighborFinset v).card = k)
     (T : SimpleGraph (Fin m)) (hT : T.IsTree) (D : Spiders.SpiderDecomp T a b d)
     (q₁ : Fin a → Fin (2 * k)) (q₂ : Fin b → Fin (2 * k)) (q₃ : Fin d → Fin (2 * k))
-    (hq₁_in : ∀ i, q₁ i ∈ L) (hq₂_in : ∀ j, q₂ j ∈ L) (hq₃_in : ∀ l, q₃ l ∈ L)
+    (hq₁_in : q₁ ⟨a-1,by omega⟩ ∈ L) (hq₂_in : q₂ ⟨b-1,by omega⟩ ∈ L)
+    (hq₃_in : q₃ ⟨d-1,by omega⟩ ∈ L)
     (hq₁_inj : Function.Injective q₁) (hq₂_inj : Function.Injective q₂) (hq₃_inj : Function.Injective q₃)
     (hroot₁₂ : q₁ ⟨0, by omega⟩ = q₂ ⟨0, by omega⟩)
     (hroot₁₃ : q₁ ⟨0, by omega⟩ = q₃ ⟨0, by omega⟩)
@@ -167,12 +166,15 @@ lemma embed_spider_of_internal_in_L {k m a b d : ℕ}
     · have hld : l.1 < d := by
         by_contra hge; exact hne3 (congrArg D.p₃ (Fin.ext (by dsimp; omega)))
       exact Or.inr (Or.inr ⟨⟨l.1, hld⟩, hl, rfl⟩)
-  have hφ_inL : ∀ x ∈ K, φ x ∈ L := by
-    intro x hx
-    rcases hK_cover x hx with ⟨i, rfl⟩ | ⟨j, hj, rfl⟩ | ⟨l, hl, rfl⟩
-    · rw [hφ_p₁]; exact hq₁_in i
-    · rw [hφ_p₂ j hj]; exact hq₂_in j
-    · rw [hφ_p₃ l hl]; exact hq₃_in l
+  have hφ_inL : ∀ w, φ (parent w) ∈ L := by
+    intro w
+    dsimp only [parent]
+    split_ifs
+    · exact (hφ_p₁ ⟨a-1,by omega⟩).symm ▸ hq₁_in
+    · rw [hφ_p₂ ⟨b-1,by omega⟩ (by dsimp; omega)]
+      exact hq₂_in
+    · rw [hφ_p₃ ⟨d-1,by omega⟩ (by dsimp; omega)]
+      exact hq₃_in
   have hφ_inj : ∀ x ∈ K, ∀ y ∈ K, φ x = φ y → x = y := by
     intro x hx y hy hxy
     rcases hK_cover x hx with ⟨i1, rfl⟩ | ⟨j1, hj1, rfl⟩ | ⟨l1, hl1, rfl⟩ <;>
@@ -267,7 +269,31 @@ lemma embed_spider_of_internal_in_L {k m a b d : ℕ}
     · exact (D.no_cross_edge hT D.hp₂ D.hp₃ D.hroot₂₃ D.hdisj₂₃ ⟨j2.1, by omega⟩ ⟨l1.1, by omega⟩ hj2 hl1 hxy.symm).elim
     · rw [hφ_p₃ l1 hl1, hφ_p₃ l2 hl2]; exact hstep3 l1 l2 hxy
   exact Diam5.extend_embedding_leaves T H K parent hpar_in hleaves φ hφ_inj hφ_adj
-    (fun w hw => by have := hL_deg (φ (parent w)) (hφ_inL _ (hpar_in w hw)); omega)
+    (fun w _ => by have := hL_deg (φ (parent w)) (hφ_inL w); omega)
+
+/-- Helper: in any spider `T(a, b, d)` with `2 ≤ a, 2 ≤ b, 2 ≤ d`, the internal core `K`
+    (vertices of degree `≥ 2`) is precisely `V(T) \ {p₁ a, p₂ b, p₃ d}`, and any embedding of
+    the 3-branch spider `S(a - 1, b - 1, d - 1)` into `H[L]` extends to `T.IsContained H`! -/
+lemma embed_spider_of_internal_in_L {k m a b d : ℕ}
+    (ha2 : 2 ≤ a) (hb2 : 2 ≤ b) (hd2 : 2 ≤ d) (hmk : m ≤ k) (_hk1 : 1 ≤ k)
+    (H : SimpleGraph (Fin (2 * k))) (L : Finset (Fin (2 * k)))
+    (hL_deg : ∀ v ∈ L, (H.neighborFinset v).card = k)
+    (T : SimpleGraph (Fin m)) (hT : T.IsTree) (D : Spiders.SpiderDecomp T a b d)
+    (q₁ : Fin a → Fin (2 * k)) (q₂ : Fin b → Fin (2 * k)) (q₃ : Fin d → Fin (2 * k))
+    (hq₁_in : ∀ i, q₁ i ∈ L) (hq₂_in : ∀ j, q₂ j ∈ L) (hq₃_in : ∀ l, q₃ l ∈ L)
+    (hq₁_inj : Function.Injective q₁) (hq₂_inj : Function.Injective q₂) (hq₃_inj : Function.Injective q₃)
+    (hroot₁₂ : q₁ ⟨0, by omega⟩ = q₂ ⟨0, by omega⟩)
+    (hroot₁₃ : q₁ ⟨0, by omega⟩ = q₃ ⟨0, by omega⟩)
+    (hdisj₁₂ : ∀ (i : Fin a) (j : Fin b), 0 < i.1 → 0 < j.1 → q₁ i ≠ q₂ j)
+    (hdisj₁₃ : ∀ (i : Fin a) (l : Fin d), 0 < i.1 → 0 < l.1 → q₁ i ≠ q₃ l)
+    (hdisj₂₃ : ∀ (j : Fin b) (l : Fin d), 0 < j.1 → 0 < l.1 → q₂ j ≠ q₃ l)
+    (hadj₁ : ∀ i : Fin (a - 1), H.Adj (q₁ ⟨i.1, by omega⟩) (q₁ ⟨i.1 + 1, by omega⟩))
+    (hadj₂ : ∀ j : Fin (b - 1), H.Adj (q₂ ⟨j.1, by omega⟩) (q₂ ⟨j.1 + 1, by omega⟩))
+    (hadj₃ : ∀ l : Fin (d - 1), H.Adj (q₃ ⟨l.1, by omega⟩) (q₃ ⟨l.1 + 1, by omega⟩)) :
+    T.IsContained H := by
+  exact embed_spider_of_parents_in_L ha2 hb2 hd2 hmk _hk1 H L hL_deg T hT D q₁ q₂ q₃
+    (hq₁_in _) (hq₂_in _) (hq₃_in _) hq₁_inj hq₂_inj hq₃_inj hroot₁₂ hroot₁₃
+    hdisj₁₂ hdisj₁₃ hdisj₂₃ hadj₁ hadj₂ hadj₃
 
 /-! ### Part 2: Embedding all 5 `m = 12, f = 9` spiders into `twelve_vertex_no_C8_refined` -/
 

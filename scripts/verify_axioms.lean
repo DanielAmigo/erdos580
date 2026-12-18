@@ -90,3 +90,17 @@ import Erdos580
 #print axioms Erdos580.Order13.long_arms_of_missing
 #print axioms Erdos580.Order13.erdos_580_fc_order13
 #print axioms Erdos580.Order13.erdos_580_fc_tree_le_13
+
+-- Trees of order thirteen in hosts of order at least 30
+#print axioms Erdos580.Order25Spiders.embed_spider_of_parents_in_L
+#print axioms Erdos580.Order30.middle_cycle
+#print axioms Erdos580.Order30.balanced
+#print axioms Erdos580.Order30.erdos_580_fc_order13_k15
+#print axioms Erdos580.Order30.erdos_580_fc_tree_le_13
+
+-- Reducing the remaining cases for host orders 28 and 29
+#print axioms Erdos580.Order28.circumference_eight
+#print axioms Erdos580.Order28.short_arm_obstruction
+#print axioms Erdos580.Order28.erdos_580_fc_even_short
+#print axioms Erdos580.Order28.cycle_eight
+#print axioms Erdos580.Order28.erdos_580_fc_arm_three
