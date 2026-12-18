@@ -1,10 +1,10 @@
 # Erdős Problem #580 (Loebl–Komlós–Sós Conjecture) in Lean 4
 
-A structural **Lean 4** (`v4.33.1` + Mathlib `v4.33.1`) formalization of general infinite-family theorems (valid for all $n$) and unconditional small-order results ($n \le 23$, all 436 tree types up to order 11) for **Erdős Problem #580** (Loebl's conjecture, 1995; Loebl–Komlós–Sós conjecture).
+A **Lean 4** (`v4.33.1` + Mathlib `v4.33.1`) formalization of the vertex form of **Erdős Problem #580** for **every tree on at most 12 vertices, for all admissible host orders**. This includes all 987 tree types through order 12 and implies the conjecture for all $n \le 25$. A quadratic size bound and structural results cover further infinite families.
 
 - **100% Lean 4 kernel verified:** 0 `sorry`, 0 `native_decide`, 0 external SAT/LRAT checkers.
-- **Standard axioms only:** every public theorem depends strictly on `[propext, Classical.choice, Quot.sound]`.
-- **17,671 lines** across 15 modules (**50 audited public theorems**) with targeted Mathlib imports.
+- **Standard axioms only:** each of the 61 audited declarations depends only on `[propext, Classical.choice, Quot.sound]`.
+- **26 modules** with targeted Mathlib imports.
 
 ---
 
@@ -14,11 +14,23 @@ A structural **Lean 4** (`v4.33.1` + Mathlib `v4.33.1`) formalization of general
 
 > **Loebl–Komlós–Sós conjecture (1995):** If at least $n/2$ vertices of $G$ have degree at least $k$, then $G$ contains every tree on $k + 1$ vertices.
 
-**Status:** The full conjecture remains **open** for general $n$ and arbitrary trees $T$ (proved asymptotically for sufficiently large $n$ by Hladký–Komlós–Piguet–Simonovits–Stein–Szemerédi, and in exact form for $n \ge n_0$ by Zhao). This repository formalizes classical and structural results for **infinite families (all $n$)** together with a **pure-kernel proof for all $n \le 23$** (all 436 trees of order $\le 11$), surpassing the $n \le 21$ SAT+LRAT frontier without any SAT solver or `native_decide`.
+**Status.** The vertex formulation of #580 remains open in general. Zhao (2011) proved the stronger edge formulation of Loebl's conjecture for sufficiently large orders. This is the half-order case of the general Loebl–Komlós–Sós conjecture. The reviewed [Marquez Rivera proof through 27](https://www.erdosproblemaday.com/day/580-trees-in-half-dense-graphs-every-n-up-to-27-lean-proof-rebuilt) uses compiled checks. The proof here covers $n \le 25$ using only the Lean kernel.
+
 
 ---
 
 ## Verified Theorems
+
+### Size bounds for arbitrary host orders
+
+Write $k=\lfloor n/2\rfloor$ and let $m$ be the number of vertices of the tree. In addition to the original hypotheses, either of these conditions suffices.
+
+| Sufficient condition | Lean theorem in [Quadratic.lean](Erdos580/Quadratic.lean) |
+|---|---|
+| $m\le 12$ | `Erdos580.Quadratic.erdos_580_fc_tree_le_12` |
+| $8km < 4k(k+9)+(m-2)(m-6)$ for $m\ge 7$ | `Erdos580.Quadratic.erdos_580_fc_quadratic` |
+
+For $n=26,27$, this settles all $m\le12$. The remaining tree order for those hosts is $m=13$. See the [derivation and the case $k=13$](SIZE_BOUND.md).
 
 ### 1. Classical Extremal Graph Theory Building Blocks
 
@@ -60,8 +72,13 @@ A structural **Lean 4** (`v4.33.1` + Mathlib `v4.33.1`) formalization of general
 |---|---|---|
 | `Erdos580.Paths.erdos_580_le_17` | `Erdos580/PathsAndSmallN.lean` | All $n \le 17$ ($m \le 8$), via diameter $\le 5$ + path-plus-star. |
 | `Erdos580.Infinite.erdos_580_le_19` | `Erdos580/InfiniteFamilies.lean` | All $n \le 19$ ($m \le 9$), via paths + $\le 6$ internal vertices. |
-| `Erdos580.Spiders.erdos_580_le_21` | `Erdos580/Spiders.lean` | All $n \le 21$ ($m \le 10$, 200 tree types): $\le 6$ internal vertices, paths, $T(1,b,d)$, $T(3,3,3)$, and $T(2,2,5)$ / $T(2,3,4)$ via Erdős–Gallai + chord splitting. |
+| `Erdos580.Spiders.erdos_580_le_21` | `Erdos580/Spiders.lean` | All $n \le 21$ ($m \le 10$, 201 tree types): $\le 6$ internal vertices, paths, $T(1,b,d)$, $T(3,3,3)$, and $T(2,2,5)$ / $T(2,3,4)$ via Erdős–Gallai + chord splitting. |
 | `Erdos580.Order23.erdos_580_le_23` | `Erdos580/Order23.lean` | **All $n \le 23$ ($m \le 11$, 436 tree types):** closes all 235 new 11-vertex trees without enumeration or SAT — all 4-leaf ($f=7$) trees via bipartition + diameter $\le 5$; $T(2,2,6)$ and $T(2,4,4)$ via `spider_two_of_dense_L`; $T(2,3,5)$ and $T(3,3,4)$ via `non_diagonal_cycle_of_even_edges`, `spider_two_of_proper_cycle`/`spider_three_of_cycle`, and **Kopylov (`eleven_vertex_no_C7_structure`)** with explicit embeddings into two $C_6$ cycles (`embed_spider_235_of_two_C6`, `embed_spider_334_of_two_C6`). |
+| `Erdos580.Order25.erdos_580_le_25` | `Erdos580/Order25.lean` | **All $n \le 25$** ($m \le 12$, 987 tree types). The new cases include 551 trees of order 12. |
+
+For a tree of order 12 with four leaves, deleting the leaves gives an eight-vertex core. The path case is handled separately. There are twelve other possible cores. For `T13`, peeling forces at least 37 edges in the 12-vertex host of the core. Erdős–Sós gives an upper bound of 36 if the core is missing.
+
+For the other eleven cores, `Order25Cover.check_sound` verifies certificates that bound the number of edges in a host avoiding the core. The proof groups possible edges so that at most one edge in each group can be present. Each pair in a group either supplies an explicit copy of the core together with known edges or contradicts maximality of the cycle. Some certificates split on the presence of a chord. There are six configurations per core, covering longest cycles of lengths 8 through 12 and a seven-cycle meeting a six-vertex path at a cut vertex. The remaining two-clique case follows from the centroid argument.
 
 ### 4. Exact Statement Bridges for `google-deepmind/formal-conjectures`
 
@@ -72,6 +89,7 @@ The `_fc_` theorems match the exact integer-statement formulation used in `Forma
 - `Erdos580.Infinite.erdos_580_fc_many_leaves` (`Erdos580/InfiniteFamilies.lean`)
 - `Erdos580.Infinite.erdos_580_fc_le_19` (`Erdos580/InfiniteFamilies.lean`)
 - `Erdos580.Spiders.erdos_580_fc_le_21` (`Erdos580/Spiders.lean`)
+- `Erdos580.Order25.erdos_580_fc_le_25` (`Erdos580/Order25.lean`)
 - `Erdos580.Order23.erdos_580_fc_le_23` (`Erdos580/Order23.lean`)
 - `Erdos580.Caterpillars.erdos_580_fc_c4_free` (`Erdos580/CaterpillarsAndRamsey.lean`)
 
@@ -95,6 +113,13 @@ Erdos580.lean (root)
 │                               └── Erdos580/Spiders.lean (2309 lines) — Spiders T(2,b,d), T(3,b,d), n ≤ 21, FC bridge
 │                                   ├── Erdos580/Order23.lean (1472 lines) — All m = 11 cases via Kopylov + n ≤ 23 + FC bridge
 │                                   └── Erdos580/CaterpillarsAndRamsey.lean (1125 lines) — Two-star caterpillars, Ramsey r(T₁,T₂) ≤ k+m, C₄-free
+├── Erdos580/Order25.lean                   — Orders 24 and 25 and the integer statement
+│   ├── Order25Structure, Order25Trees, Order25Spiders — Structural reductions
+│   ├── Order25Class                         — Classification and lower bounds
+│   ├── Order25Cover, Order25Bridge           — Certificate soundness and graph interpretation
+│   └── Order25Data, Order25Embed             — 66 certificates and core embeddings
+├── Erdos580/Order26Spiders.lean             — Three-leaf trees at k = 13, m = 12
+├── Erdos580/Quadratic.lean                  — Size inequality and all m ≤ 12
 └── Erdos580/Erdos548TreeBound.lean          (1256 lines)  — Erdős–Sós (ported from tadamcz/erdos548)
 ```
 
@@ -111,7 +136,7 @@ lake exe cache get
 # Build the entire library
 lake build
 
-# Audit axioms of all 50 public theorems
+# Audit axioms of all 61 selected declarations
 lake env lean scripts/verify_axioms.lean
 ```
 
@@ -119,11 +144,21 @@ lake env lean scripts/verify_axioms.lean
 
 ---
 
+### Optional reproduction of the finite data
+
+The Lean build uses the checked-in certificates. Both Python scripts use only the standard library. The generator rewrites `Erdos580/Order25Data.lean`. Lean checks the resulting data with `decide +kernel`. Neither Python nor the search strategy is part of the proof.
+
+```sh
+python scripts/check_order25.py
+python scripts/generate_order25.py
+lake build Erdos580.Order25
+```
+
 ## Comparison with Related Work
 
 | Project / Reference | Approach | Scope | Trusted Computing Base |
 |---|---|---|---|
-| **This repository (`erdos580`)** | 100% structural (Piguet–Stein + Bazgan–Li–Woźniak + Erdős–Sós + bipartite peeling + Erdős–Gallai + **Kopylov 1977** + spiders via cycles + Ramsey + $C_4$-free) | Infinite families (all $n$) + **$n \le 23$** unconditional (436 trees) | Lean 4 kernel only (`[propext, Classical.choice, Quot.sound]`) |
+| **This repository (`erdos580`)** | Structural reductions and kernel-checked edge covers (Piguet–Stein + Bazgan–Li–Woźniak + Erdős–Sós + bipartite peeling + Erdős–Gallai + **Kopylov 1977** + spiders via cycles + Ramsey + $C_4$-free) | All $m \le 12$ for all admissible $n$, plus infinite families | Lean 4 kernel only (`[propext, Classical.choice, Quot.sound]`) |
 | Rafik Zeraoulia | SAT certificates | $n \le 19$ | External SAT checker |
 | L. Marshall | SAT search + LRAT certificates | $n \le 21$ | External LRAT checker |
 | Bhav Jain | SAT certificates | $n \le 25$ | External SAT checker |
@@ -134,9 +169,9 @@ lake env lean scripts/verify_axioms.lean
 
 ## Roadmap
 
-1. **Soffer (2000, girth $\ge 7$)** for the general Loebl–Komlós–Sós conjecture ($n \gg k$).
-2. **General Kopylov's theorem (1977)** for arbitrary circumference $c \ge 3$ (and upstreaming `ErdosGallaiCycles` to Mathlib).
-3. **Pure-kernel $n \le 25$** (matching the $n \le 25$ SAT frontier with zero SAT and zero `native_decide`).
+1. Handle trees of order 13 when the host has 26 or 27 vertices.
+2. Formalize [Soffer (2000)](https://doi.org/10.1016/S0012-365X(99)00316-7) for the general Loebl–Komlós–Sós conjecture on graphs of girth at least seven.
+3. Explore upstreaming `ErdosGallaiCycles` to Mathlib.
 
 ---
 

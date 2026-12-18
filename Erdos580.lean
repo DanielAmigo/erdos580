@@ -11,3 +11,5 @@ import Erdos580.CaterpillarsAndRamsey
 import Erdos580.Kopylov
 import Erdos580.KopylovGeneral
 import Erdos580.Order23
+import Erdos580.Order25
+import Erdos580.Quadratic

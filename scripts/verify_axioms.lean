@@ -67,3 +67,18 @@ import Erdos580
 #print axioms Erdos580.KopylovGeneral.kopylov_2connected_edges
 #print axioms Erdos580.KopylovGeneral.kopylov_2connected_no_C8
 #print axioms Erdos580.KopylovGeneral.kopylov_2connected_no_C9
+
+-- Small orders through 25, including certificate soundness
+#print axioms Erdos580.Order25Class.classify_order8_tree
+#print axioms Erdos580.Order25Class.eL_lower_of_order8_tag
+#print axioms Erdos580.Order25Cover.check_sound
+#print axioms Erdos580.Order25Embed.embed_order8_tag
+#print axioms Erdos580.Order25.erdos_580_le_25
+#print axioms Erdos580.Order25.erdos_580_fc_le_25
+
+-- Arbitrary host orders
+#print axioms Erdos580.Quadratic.spider_thirteen
+#print axioms Erdos580.Quadratic.erdos_580_quadratic
+#print axioms Erdos580.Quadratic.erdos_580_fc_quadratic
+#print axioms Erdos580.Quadratic.erdos_580_fc_tree_le_11
+#print axioms Erdos580.Quadratic.erdos_580_fc_tree_le_12
