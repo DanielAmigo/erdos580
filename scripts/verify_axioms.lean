@@ -121,3 +121,8 @@ import Erdos580
 #print axioms Erdos580.Order28.erdos_580_fc_except_four
 #print axioms Erdos580.Order28.five_degrees
 #print axioms Erdos580.Order28.partition_of_missing
+#print axioms Erdos580.Order28.Label.label
+#print axioms Erdos580.Order28.Label.exhaustive
+#print axioms Erdos580.Order28.Label.sound
+#print axioms Erdos580.Order28.classify_core
+#print axioms Erdos580.Order28.erdos_580_fc_tree_le_13

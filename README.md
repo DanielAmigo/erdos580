@@ -3,8 +3,8 @@
 A **Lean 4** (`v4.33.1` + Mathlib `v4.33.1`) formalization of the vertex form of **Erdős Problem #580** for **every tree on at most 12 vertices, for all admissible host orders**. This includes all 987 tree types through order 12 and implies the conjecture for all $n \le 25$. A quadratic size bound and structural results cover further infinite families.
 
 - **100% Lean 4 kernel verified:** 0 `sorry`, 0 `native_decide`, 0 external SAT/LRAT checkers.
-- **Standard axioms only:** each of the 94 audited declarations depends only on `[propext, Classical.choice, Quot.sound]`.
-- **42 modules** with targeted Mathlib imports.
+- **Standard axioms only:** each of the 99 audited declarations depends only on `[propext, Classical.choice, Quot.sound]`.
+- **47 modules** with targeted Mathlib imports.
 
 ---
 
@@ -32,9 +32,9 @@ Write $k=\lfloor n/2\rfloor$ and let $m$ be the number of vertices of the tree. 
 
 For $n=26,27$, this settles all $m\le12$. The remaining tree order for those hosts is $m=13$. See the [derivation and the case $k=13$](SIZE_BOUND.md).
 
-For $m=13$ with $r$ leaves, `Erdos580.Order13.erdos_580_fc_order13` proves containment if $r\le2$ or $k+r\ge19$. The stronger [Order30.lean](Erdos580/Order30.lean) theorem `Erdos580.Order30.erdos_580_fc_tree_le_13` covers **all trees through order 13 for $n\ge30$**.
+For $m=13$ with $r$ leaves, `Erdos580.Order13.erdos_580_fc_order13` proves containment if $r\le2$ or $k+r\ge19$. [Order28Class.lean](Erdos580/Order28Class.lean) proves **all trees through order 13 for $n\ge28$** in `Erdos580.Order28.erdos_580_fc_tree_le_13`. The kernel checks the complete classification of four-leaf cores and all nine target embeddings.
 
-For $n\ge28$ and $m\le13$, [Order28Spiders.lean](Erdos580/Order28Spiders.lean) proves containment whenever the tree has a leaf count other than four. For $n=28,29$ and $m=13$, the Python enumeration matches every remaining four-leaf tree to a path or one of eight internal trees with Lean embedding proofs. Exhaustiveness for those four-leaf trees remains to be formalized. For $n=26,27$, 105 tree types remain unmatched. See the [proof outline and exploratory counts](ORDER13.md).
+For $m=13$ the only remaining admissible host orders here are 26 and 27. The exploratory search leaves 105 tree types for these hosts. For $n=28,29$ the full conjecture also requires $m=14$. See the [proof outline and exploratory counts](ORDER13.md).
 
 ### 1. Classical Extremal Graph Theory Building Blocks
 
@@ -133,6 +133,10 @@ Erdos580.lean (root)
 ├── Erdos580/Order28Cores.lean               — Eight internal trees, including the Fork cases
 ├── Erdos580/Order28Balanced.lean            — The spider with three equal arms
 ├── Erdos580/Order28Spiders.lean             — Shape, Geometry and Degree for the remaining spiders
+├── Erdos580/Order28Label.lean               — Normalized labelings of nine-vertex cores
+├── Erdos580/Order28Check.lean               — Certificate test for Order28Labels
+├── Erdos580/Order28Sound.lean               — Soundness of the classification
+├── Erdos580/Order28Class.lean               — All m ≤ 13 for n ≥ 28
 ├── Erdos580/Order30.lean                    — All m ≤ 13 for n ≥ 30
 └── Erdos580/Erdos548TreeBound.lean          (1256 lines)  — Erdős–Sós (ported from tadamcz/erdos548)
 ```
@@ -150,7 +154,7 @@ lake exe cache get
 # Build the entire library
 lake build
 
-# Audit axioms of all 94 selected declarations
+# Audit axioms of all 99 selected declarations
 lake env lean scripts/verify_axioms.lean
 ```
 

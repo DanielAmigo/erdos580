@@ -5,7 +5,7 @@ Write $k=\lfloor n/2\rfloor\ge13$ and let $r$ be the number of leaves of the tre
 The theorem `erdos_580_fc_order13` proves containment if $r\le2$ or $k+r\ge19$.
 In particular, `erdos_580_fc_tree_le_13` covers all tree orders up to 13 when $n\ge32$.
 
-[Order30.lean](Erdos580/Order30.lean) improves this to $n\ge30$. The table below records the preliminary reduction before the cycle and embedding arguments.
+[Order30.lean](Erdos580/Order30.lean) improves this to $n\ge30$. [Order28.lean](Erdos580/Order28.lean) and the modules culminating in [Order28Class.lean](Erdos580/Order28Class.lean) lower this to $n\ge28$ in `Erdos580.Order28.erdos_580_fc_tree_le_13`. The table below records the preliminary reduction before the cycle and embedding arguments.
 
 ## Necessary conditions in Lean
 
@@ -208,8 +208,32 @@ repetition. Four choices leave three leaves on the smaller side.
 The remaining 156 placements produce exactly the path and the eight
 patterns above. These placements count labeled configurations of the
 core, independently of the enumeration of 13-vertex trees below.
-The reduction to the degree sequence is formalized. The enumeration
-from that sequence still needs a Lean proof.
+
+## Exhaustive classification in Lean
+
+[Order28Label.lean](Erdos580/Order28Label.lean) labels the larger side
+with the three degree-two vertices first, followed by its two leaves.
+On the smaller side label the neighbors of the first vertex 0 and 1.
+The next two rows can each be any of six unordered pairs. Each leaf
+can meet any of the four vertices. This gives $6^2\cdot4^2=576$ cases.
+These labels retain the order of the two leaves and the last two pairs,
+so the count differs from the independent enumeration above.
+
+[Order28Check.lean](Erdos580/Order28Check.lean) defines the certificate
+test. [Order28Sound.lean](Erdos580/Order28Sound.lean) proves that each
+accepted certificate works for every realization of its rows.
+
+| Certificate | Cases | Reason |
+|---|---:|---|
+| Cut | 320 | A Boolean coloring is constant on edges and takes two values, contradicting connectivity. |
+| Leaves | 4 | At least three vertices of the smaller side have degree at most one. |
+| Embedding | 252 | A permutation of nine vertices preserves every edge into a target tree. |
+
+Run `python scripts/generate_order28_labels.py` to reproduce
+[Order28Labels.lean](Erdos580/Order28Labels.lean). Lean checks the table
+with `decide +kernel`. [Order28Class.lean](Erdos580/Order28Class.lean)
+combines exhaustiveness and soundness with the embedding results for
+the nine targets and the earlier spider theorem.
 
 ## Exploratory enumeration
 
@@ -234,12 +258,8 @@ The other 19 match the eight patterns below.
 |---|---|---|---|---|---|---|---|---|
 | Trees | 1 | 1 | 1 | 4 | 1 | 4 | 4 | 3 |
 
-Lean proves the spider result and the embedding theorems for the path
-and each pattern. Only the Python enumeration establishes that these
-patterns cover every remaining four-leaf case for orders 28 and 29.
-A complete Lean proof for tree order 13 on those hosts still requires
-an exhaustiveness argument. Tree order 14 is a separate open step here.
-
-For orders 30 and 31 Lean covers all seven survivors independently of
-the enumeration. Passing the preliminary filters gives no evidence that
-a counterexample exists.
+Lean covers every tree through order 13 for hosts of order at least 28
+independently of these exploratory counts. The full vertex formulation
+for orders 28 and 29 also requires trees of order 14. For orders 26 and
+27 the 105 unmatched tree types are candidates for further reductions.
+Passing these filters gives no evidence that a counterexample exists.
