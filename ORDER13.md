@@ -354,9 +354,29 @@ and N10 requires 45 for these certificates.
 [Order26Patterns.lean](Erdos580/Order26Patterns.lean) proves
 `erdos_580_fc_four_pattern` under the explicit `FourPattern` condition.
 For N4 all four leaves must have one color. For N10 the opposite color
-class must also have size five. The exploration below checks these
-conditions on the unbalanced cases. Exhaustiveness for those cases
-remains to be formalized in Lean.
+class must also have size five.
+
+## Exhaustive classification for orders 26 and 27
+
+[TreeCatalog.lean](Erdos580/TreeCatalog.lean) proves completeness by
+induction. Removing one leaf gives a smaller tree. For every possible
+attachment point in each smaller representative, a certificate embeds
+that representative into a larger one with a spare neighbor for the leaf.
+Run `python scripts/generate_tree_catalog.py` to reproduce the 326
+transitions checked in [TreeCatalogData.lean](Erdos580/TreeCatalogData.lean).
+The proof covers every tree on nine vertices with 47 representatives.
+
+[Order26Class.lean](Erdos580/Order26Class.lean) excludes 27 representatives
+with at least five ends. Each end must have its own original leaf outside
+the core. For N4 and N10 the four ends have the same color. Transporting
+the coloring to the internal tree forces all four original leaves to have
+the opposite color. For N10 the class containing the ends has size five.
+Thus `classify_four` supplies the exact hypotheses of the pattern theorem
+and `erdos_580_fc_four_leaves` covers all four-leaf trees of order 13.
+
+The theorem `remaining_spiders` reduces a missing tree through order 13
+on a host of order at least 26 to three arms of lengths
+$2\le a\le b\le d$ with $a+b+d=12$ on a host of order 26 or 27.
 
 ## Exploratory enumeration
 

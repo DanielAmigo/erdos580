@@ -148,3 +148,12 @@ import Erdos580
 #print axioms Erdos580.Order26.erdos_580_fc_balanced_four
 #print axioms Erdos580.Order26.other_patterns_13
 #print axioms Erdos580.Order26.erdos_580_fc_four_pattern
+#print axioms Erdos580.TreeCatalog.transitions
+#print axioms Erdos580.TreeCatalog.grow
+#print axioms Erdos580.TreeCatalog.complete9
+#print axioms Erdos580.TreeCatalog.rejected_many
+#print axioms Erdos580.Order26.at_most_four
+#print axioms Erdos580.Order26.forced_color
+#print axioms Erdos580.Order26.classify_four
+#print axioms Erdos580.Order26.erdos_580_fc_four_leaves
+#print axioms Erdos580.Order26.remaining_spiders

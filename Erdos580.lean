@@ -26,3 +26,4 @@ import Erdos580.Order30
 import Erdos580.Order26Path
 import Erdos580.Order26Four
 import Erdos580.Order26Patterns
+import Erdos580.Order26Class
