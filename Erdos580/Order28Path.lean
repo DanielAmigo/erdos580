@@ -15,21 +15,10 @@ private lemma from_steps {V : Type} (G : SimpleGraph V) (p : Fin 9 → V)
   · exact ha i j h
   · exact (ha j i h).symm
 
-/-- An 8-cycle without an exit would give at most 28 + 15 edges. -/
-theorem path_nine {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
-    (hv : Fintype.card V = 14) (he : 45 ≤ G.edgeSet.ncard) :
-    (pathGraph 9).IsContained G := by
-  obtain ⟨c,hc,C,hC⟩ := cycle_eight G hv he
-  by_cases h : 9 ≤ c
-  · apply from_steps G (fun i => C ⟨i.val,by omega⟩)
-    · intro i j hij
-      exact Fin.ext (congrArg (fun x : Fin c => x.val) (hC.2.1 hij))
-    intro i j hij
-    have hh := hC.2.2 ⟨i.val,by omega⟩
-    simp only [hij,Nat.mod_eq_of_lt (show j.val < c by omega)] at hh
-    exact hh
-  have hc8 : c = 8 := by omega
-  subst c
+lemma exit_eight {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    (hv : Fintype.card V = 14) (he : 45 ≤ G.edgeSet.ncard)
+    (C : Fin 8 → V) (hC : Cycles.IsSimpleCycle G 8 C) :
+    ∃ i y, y ∉ Finset.univ.image C ∧ G.Adj y (C i) := by
   let I := Finset.univ.image C
   have hi : I.card = 8 := by simp [I,Finset.card_image_of_injective _ hC.2.1]
   have ho : Iᶜ.card = 6 := by
@@ -65,6 +54,25 @@ theorem path_nine {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
     rw [hi] at ha
     rw [ho] at hb
     omega
+  exact hex
+
+/-- An 8-cycle without an exit would give at most 28 + 15 edges. -/
+theorem path_nine {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    (hv : Fintype.card V = 14) (he : 45 ≤ G.edgeSet.ncard) :
+    (pathGraph 9).IsContained G := by
+  obtain ⟨c,hc,C,hC⟩ := cycle_eight G hv he
+  by_cases h : 9 ≤ c
+  · apply from_steps G (fun i => C ⟨i.val,by omega⟩)
+    · intro i j hij
+      exact Fin.ext (congrArg (fun x : Fin c => x.val) (hC.2.1 hij))
+    intro i j hij
+    have hh := hC.2.2 ⟨i.val,by omega⟩
+    simp only [hij,Nat.mod_eq_of_lt (show j.val < c by omega)] at hh
+    exact hh
+  have hc8 : c = 8 := by omega
+  subst c
+  let I := Finset.univ.image C
+  have hex := exit_eight G hv he C hC
   obtain ⟨i,y,hy,hadj⟩ := hex
   let rot : Fin 9 → Fin 8 := fun j => ⟨(i.val+(j.val-1))%8,by omega⟩
   let p : Fin 9 → V := fun j => if j.val = 0 then y else C (rot j)

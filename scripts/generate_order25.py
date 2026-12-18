@@ -43,11 +43,11 @@ def embedding(tree, edges):
     return w if go(0, 4095) else None
 
 
-def color(vertices, conflict, limit):
+def color(vertices, conflict, limit, trials=70):
     # Edges in a color class must be pairwise incompatible in a tree-free graph.
     best = None
     rng = random.Random(580)
-    for trial in range(70):
+    for trial in range(trials):
         groups = []
         order = vertices.copy()
         if trial:

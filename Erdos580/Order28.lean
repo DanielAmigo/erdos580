@@ -182,7 +182,7 @@ theorem short_arm_obstruction {a b d : ℕ} (ha : a = 2 ∨ a = 3)
     exact proper j P (by omega) (by omega) hP
   exact ⟨circumference_eight 14 (by decide) _ hcard no,no⟩
 
-private lemma even_leaves {m a b d : ℕ} (T : SimpleGraph (Fin m)) (hT : T.IsTree)
+lemma even_leaves {m a b d : ℕ} (T : SimpleGraph (Fin m)) (hT : T.IsTree)
     (D : SpiderDecomp T a b d) (ea : Even a) (eb : Even b) (ed : Even d)
     (side : Fin m → Bool) (hbip : ∀ x y, T.Adj x y → side x ≠ side y)
     (R : Finset (Fin m)) (hr : ∀ x, T.degree x = 1 → x ∈ R) :

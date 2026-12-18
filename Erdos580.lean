@@ -17,4 +17,7 @@ import Erdos580.Order13
 import Erdos580.Order28
 import Erdos580.Order28Three
 import Erdos580.Order28Path
+import Erdos580.Order28Balanced
+import Erdos580.Order28Cores
+import Erdos580.Order28Spiders
 import Erdos580.Order30

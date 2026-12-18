@@ -49,7 +49,7 @@ lemma cycle_eight {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
 
 /-- Any two-step exit works, including one through a high-degree vertex.
 Remove the intermediate vertex from the set used to extend leaves. -/
-private lemma no_exit {b d : ℕ} (hb : 3 ≤ b) (hd : b ≤ d)
+private lemma no_exit {b d : ℕ} (hb : 2 ≤ b) (hd : b ≤ d)
     (H : SimpleGraph (Fin 28)) (L : Finset (Fin 28))
     (hdeg : ∀ v ∈ L, (H.neighborFinset v).card = 14)
     (T : SimpleGraph (Fin 13)) (hT : T.IsTree) (D : SpiderDecomp T 3 b d)
@@ -220,11 +220,11 @@ private lemma tight_cycle (H : SimpleGraph (Fin 28)) (L : Finset (Fin 28))
   rw [cutEdges_symm H L I] at hs
   omega
 
-/-- Both triples (3,3,6) and (3,4,5) for host orders 28 and 29. -/
+/-- An arm of length three covers (2,3,7), (3,3,6) and (3,4,5). -/
 theorem erdos_580_fc_arm_three {n b d : ℕ} (G : SimpleGraph (Fin n))
     (hG : n ≤ 2*(Finset.univ.filter (fun v => n ≤ 2*G.degree v)).card)
     (hn : n/2 = 14) (T : SimpleGraph (Fin 13)) (hT : T.IsTree)
-    (D : SpiderDecomp T 3 b d) (hb : 3 ≤ b) (hd : b ≤ d) : T.IsContained G := by
+    (D : SpiderDecomp T 3 b d) (hb : 2 ≤ b) (hd : b ≤ d) : T.IsContained G := by
   by_contra hf
   have hh := Order13.residual_of_missing G hG (by omega) T hT hf
   rw [hn] at hh
@@ -234,7 +234,21 @@ theorem erdos_580_fc_arm_three {n b d : ℕ} (G : SimpleGraph (Fin n))
     · omega
     · rcases hr with h | h | h <;> omega
     · omega
-  obtain ⟨hu,hno⟩ := short_arm_obstruction (Or.inr rfl) hb hd H L hL hdeg hind he.2 T hT D hnH
+  have hobs : (H.induce (L : Set _)).edgeSet.ncard ≤ 49 ∧
+      ∀ c (C : Fin c → (L : Set (Fin 28))), 9 ≤ c →
+        ¬ Cycles.IsSimpleCycle (H.induce (L : Set _)) c C := by
+    by_cases h3 : 3 ≤ b
+    · exact short_arm_obstruction (Or.inr rfl) h3 hd H L hL hdeg hind he.2 T hT D hnH
+    have h2 : b = 2 := by omega
+    subst b
+    have hs := D.hm
+    let D' : SpiderDecomp T 2 3 d :=
+      ⟨D.hb,D.ha,D.hd,by omega,D.p₂,D.p₁,D.p₃,D.hp₂,D.hp₁,D.hp₃,
+        D.hroot₁₂.symm,D.hroot₂₃,fun i j hi hj => (D.hdisj₁₂ j i hj hi).symm,
+        D.hdisj₂₃,D.hdisj₁₃⟩
+    exact short_arm_obstruction (Or.inl rfl) (by decide) (by omega)
+      H L hL hdeg hind he.2 T hT D' hnH
+  obtain ⟨hu,hno⟩ := hobs
   obtain ⟨c,hc,C,hC⟩ := cycle_eight _ (by simp [hL]) he.1
   have hc8 : c = 8 := by
     by_contra h

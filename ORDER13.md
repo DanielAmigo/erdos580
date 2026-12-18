@@ -80,7 +80,7 @@ complement $S$ has $225-2e=105$ edges. The shortest arm has length 2, 3 or 4.
 For $n=30,31$ this proves the result for trees through order 13. The full
 problem at those host orders also asks for trees of orders 14 and 15.
 
-## Four additional spiders for orders 28 and 29
+## Spiders for orders 28 and 29
 
 [Order28.lean](Erdos580/Order28.lean) covers the spiders with arms
 $(2,2,8)$ and $(2,4,6)$ in `erdos_580_fc_even_short`.
@@ -101,10 +101,10 @@ vertices in the absence of such cycles. If every arm is even, all three
 leaves have the same color. The preliminary table then requires at least
 50 edges. For shortest arm 2 this excludes both triples above.
 
-[Order28Three.lean](Erdos580/Order28Three.lean) covers $(3,3,6)$ and
+[Order28Three.lean](Erdos580/Order28Three.lean) covers $(2,3,7)$, $(3,3,6)$ and
 $(3,4,5)$ in `erdos_580_fc_arm_three`. At least 45 edges on 14 vertices
 force a cycle of length at least 8 by Kopylov's bound and a cut vertex
-argument. For a missing spider with shortest arm 3 this cycle must have
+argument. For a missing spider with an arm of length 3 and both other arms of length at least 2 this cycle must have
 length exactly 8.
 
 Any path from the cycle to a vertex of $U$ off the cycle, using two
@@ -132,6 +132,63 @@ The theorem `erdos_580_fc_path_core` applies this result to the normalized
 high-degree set. Every tree whose internal vertices embed into the
 nine-vertex path is covered.
 
+## The balanced spider and the last short arm
+
+For $(4,4,4)$ the preliminary reduction gives at least 50 internal edges.
+Hence the high-degree set contains a cycle of length at least 9 by
+`circumference_eight`. [Order28Balanced.lean](Erdos580/Order28Balanced.lean)
+uses six certificates to find the internal spider $(3,3,3)$, then extends
+the three leaves.
+
+For $(2,5,5)$ the longest cycle must have length 8. Write $O$ for the six
+vertices of $U$ off this cycle. If a cycle vertex has a neighbor $y$ in
+$O$, the vertex three steps ahead cannot meet another $z$ in $O$ directly
+or through $S$. Either connection gives the spider, using the cycle and
+the edge to $y$ for its long arms. See
+[Order28Geometry.lean](Erdos580/Order28Geometry.lean).
+
+Consequently the vertex three steps ahead has at least six neighbors in
+$S$, all unavailable to $z$. Thus $z$ has at least six neighbors in $U$
+and must itself touch the cycle. Starting from one exit and repeating
+this argument covers all six outside vertices.
+
+A vertex $z$ touching consecutive cycle vertices would extend the cycle.
+It therefore touches at most four, with equality only at alternating
+positions. If $z$ has at most two neighbors in $O$, it must touch exactly
+four cycle vertices and have eight neighbors in $S$. For any other exit
+to $y$, the vertex three steps ahead then has exactly six neighbors in
+$S$ and must touch $y$ too. Applying the same restriction twice excludes
+$z$ from two cycle positions at distance three, contradicting alternation.
+This proves `outer_degree` in [Order28Degree.lean](Erdos580/Order28Degree.lean).
+
+Minimum degree three on $O$ gives a path on four vertices starting at
+an exit. This supplies one long arm, leaving the other two on the cycle.
+[Order28Spiders.lean](Erdos580/Order28Spiders.lean) combines the cases into
+`erdos_580_fc_except_four` for $n\ge28$, $m\le13$ and a leaf count other
+than four.
+
+## The eight remaining internal trees
+
+[Order28Cores.lean](Erdos580/Order28Cores.lean) proves that a graph on
+14 vertices with at least 45 edges contains each of eight specified
+nine-vertex trees. Its theorem `erdos_580_fc_pattern_core` applies
+whenever the internal tree embeds into one of those patterns.
+
+For each pattern, label a longest cycle first. Each certificate bounds
+the number of possible edges under the assumption that the pattern is
+absent. An excluded edge has an explicit embedding witness. A group can
+contribute at most one edge, since each pair would either give the pattern
+or insert a vertex into the longest cycle. Some certificates split into
+two cases according to whether an edge is present. For the pattern
+$S(1,2,2,3)$ on an 8-cycle, [Order28Fork.lean](Erdos580/Order28Fork.lean)
+also distinguishes a two-step exit from a terminal exit.
+
+Run `python scripts/generate_order28.py` to regenerate the certificates.
+[Order28Cover.lean](Erdos580/Order28Cover.lean) proves the checker sound,
+and `decide +kernel` checks the data in Lean. The generator is outside
+the trusted proof.
+
+
 ## Exploratory enumeration
 
 Run `python scripts/check_order13.py` from the repository root. The script
@@ -141,16 +198,26 @@ removes three-leaf trees with a leaf adjacent to the branching vertex.
 The penultimate column groups the preliminary survivors by the isomorphism type of the internal
 tree and the lower bound on $e$.
 
-| Host order | After numerical filters | Short arm removed | After both filters | Core and bound pairs | Still unresolved here |
+| Host order | After numerical filters | Short arm removed | After both filters | Core and bound pairs | Unmatched by the script |
 |---|---|---|---|---|---|
 | 26–27 | 110 | 5 | 105 | 40 | 105 |
-| 28–29 | 37 | 5 | 32 | 16 | 22 |
+| 28–29 | 37 | 5 | 32 | 16 | 0 |
 | 30–31 | 12 | 5 | 7 | 7 | 0 |
 
-For orders 28 and 29, the 22 remaining types comprise the spiders
-$(2,3,7)$, $(2,5,5)$ and $(4,4,4)$ and 19 four-leaf trees. The latter
-have eight different internal trees on nine vertices.
+For orders 28 and 29 the 32 preliminary survivors comprise seven spiders
+and 25 four-leaf trees. Six of those 25 have a path as their internal tree.
+The other 19 match the eight patterns below.
 
-The seven trees in the last row are all covered by the proof above.
-Lean uses none of the Python output. Passing the filters gives no evidence
-that a counterexample exists.
+| Pattern | D1 | D2 | S1124 | S116 | S1223 | S125 | S134 | S233 |
+|---|---|---|---|---|---|---|---|---|
+| Trees | 1 | 1 | 1 | 4 | 1 | 4 | 4 | 3 |
+
+Lean proves the spider result and the embedding theorems for the path
+and each pattern. Only the Python enumeration establishes that these
+patterns cover every remaining four-leaf case for orders 28 and 29.
+A complete Lean proof for tree order 13 on those hosts still requires
+an exhaustiveness argument. Tree order 14 is a separate open step here.
+
+For orders 30 and 31 Lean covers all seven survivors independently of
+the enumeration. Passing the preliminary filters gives no evidence that
+a counterexample exists.

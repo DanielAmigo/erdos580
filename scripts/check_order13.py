@@ -1,5 +1,8 @@
 """Exploratory enumeration for Order13. Independent of the Lean proof."""
+import ast
+import re
 from collections import Counter
+from pathlib import Path
 from check_order25 import canonical, leaves
 
 
@@ -31,12 +34,29 @@ def arms(tree, degree):
     return tuple(sorted(lengths))
 
 
+def verified_patterns():
+    """Read the actual pattern definitions used in the two Lean modules."""
+    folder = Path(__file__).resolve().parents[1] / "Erdos580"
+    source = (folder / "Order28Data.lean").read_text(encoding="utf-8")
+    source += (folder / "Order28Extra.lean").read_text(encoding="utf-8")
+    patterns = {}
+    for name, edges in re.findall(r"def (\w+) : Pattern := ⟨9, (.*)⟩", source):
+        data = ast.literal_eval(edges)
+        if len(data) != 8 or {i for edge in data for i in edge} != set(range(9)):
+            raise ValueError(name)
+        patterns[canonical(data)] = name
+    if len(patterns) != 8:
+        raise ValueError(patterns)
+    return patterns
+
+
 def check(trees, k):
     counts = Counter()
     short = 0
     covered = []
     paths = 0
     four_leaf_cores = Counter()
+    patterns = verified_patterns()
     for t in trees:
         ls = leaves(t)
         if not 3 <= len(ls) <= 5:
@@ -59,8 +79,7 @@ def check(trees, k):
             continue
         if len(ls) == 3:
             a, b, d = arms(t, deg)
-            even_short = a == 2 and b % 2 == d % 2 == 0
-            if k == 15 or (k == 14 and (even_short or a == 3)):
+            if k in (14, 15):
                 covered.append((a, b, d))
         vs = [v for v in range(13) if v not in ls]
         core = [(vs.index(i), vs.index(j)) for i, j in t if i in vs and j in vs]
@@ -69,19 +88,20 @@ def check(trees, k):
         if k == 14 and len(ls) == 4:
             if len(leaves(core)) == 2:
                 paths += 1
-            else:
-                four_leaf_cores[key] += 1
+            elif key in patterns:
+                four_leaf_cores[patterns[key]] += 1
     survivors = sum(counts.values())
-    print(k, survivors + short, short, survivors, len(counts), survivors - len(covered) - paths)
+    remaining = survivors - len(covered) - paths - sum(four_leaf_cores.values())
+    print(k, survivors + short, short, survivors, len(counts), remaining)
     if paths:
         print("  Additional path cores covered in Lean", paths)
-        print("  Remaining four-leaf trees by core", sorted(four_leaf_cores.values()))
+        print("  Additional four-leaf trees by core", sorted(four_leaf_cores.items()))
     if covered:
         print("  Additional spiders covered in Lean", sorted(covered))
 
 
 if __name__ == "__main__":
     trees = trees13()
-    print("k  numerical  short-arm  preliminary  core/bound  remaining")
+    print("k  numerical  short-arm  preliminary  core/bound  unmatched")
     for k in range(13, 16):
         check(trees, k)

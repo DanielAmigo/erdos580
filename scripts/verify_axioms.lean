@@ -106,3 +106,16 @@ import Erdos580
 #print axioms Erdos580.Order28.erdos_580_fc_arm_three
 #print axioms Erdos580.Order28.path_nine
 #print axioms Erdos580.Order28.erdos_580_fc_path_core
+#print axioms Erdos580.Order28.even_leaves
+#print axioms Erdos580.Order28Cover.check_sound
+#print axioms Erdos580.Order28Cover.pattern_of_covers
+#print axioms Erdos580.Order28.fork_pattern
+#print axioms Erdos580.Order28.all_patterns
+#print axioms Erdos580.Order28.erdos_580_fc_pattern_core
+#print axioms Erdos580.Order28.erdos_580_fc_balanced
+#print axioms Erdos580.Order28.exit_eight
+#print axioms Erdos580.Order28.build255
+#print axioms Erdos580.Order28.separation
+#print axioms Erdos580.Order28.outer_degree
+#print axioms Erdos580.Order28.erdos_580_fc_255
+#print axioms Erdos580.Order28.erdos_580_fc_except_four
