@@ -24,3 +24,4 @@ import Erdos580.Order28Partition
 import Erdos580.Order28Spiders
 import Erdos580.Order30
 import Erdos580.Order26Path
+import Erdos580.Order26Four

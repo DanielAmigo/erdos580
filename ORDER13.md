@@ -280,6 +280,37 @@ the preliminary reduction. This settles every such tree whose internal
 tree embeds into the nine-vertex path. The theorem
 `erdos_580_fc_path_three` applies to every admissible host order.
 
+## Strict bounds for four leaves at orders 26 and 27
+
+[Order26Four.lean](Erdos580/Order26Four.lean) strengthens the numerical
+reduction for both mixed leaf splits. Here $p=6$. Write $j$ for the
+number of internal vertices on the false side minus one. For a $2+2$
+split we have $j=4$. For a $3+1$ split we have $j=3$.
+
+At the old minimum of 36 or 40 internal edges, the cut has exactly
+$65+8j$ edges. The peeling inequality for eligible vertices gives
+$d_6\le j$. Each of the 13 vertices outside $U$ contributes at most
+five edges unless it is eligible, in which case it contributes at most
+13. Equality forces exactly $j$ eligible vertices, each adjacent to all
+of $U$.
+
+Some $v$ in $U$ has at least six neighbors in $U$ by the degree sum.
+Remove $v$ from the high-degree set for the embedding step. Its internal
+neighbors and the $j$ full columns together with $v$ form a complete
+bipartite graph. Every vertex on the latter side has at least six
+neighbors in the reduced high-degree set. The two-stage extension
+therefore embeds the tree, excluding equality.
+
+The theorem `four_of_missing` gives the following possibilities. The final
+column is an exploratory count after removing the path cases proved above.
+
+| Leaf split | True class size | Internal edges in U | Unmatched types |
+|---|---:|---:|---:|
+| 2 + 2 | 6 | 37–45 | 25 |
+| 3 + 1 | 6 | 41–45 | 25 |
+| 4 + 0 | 6 | 44–45 | 4 |
+| 4 + 0 | 5 | 45 | 5 |
+
 ## Exploratory enumeration
 
 Run `python scripts/check_order13.py` from the repository root. The script

@@ -3,8 +3,8 @@
 A **Lean 4** (`v4.33.1` + Mathlib `v4.33.1`) formalization of the vertex form of **Erdős Problem #580** for **every tree on at most 12 vertices, for all admissible host orders**. This includes all 987 tree types through order 12 and implies the conjecture for all $n \le 25$. A quadratic size bound and structural results cover further infinite families.
 
 - **100% Lean 4 kernel verified:** 0 `sorry`, 0 `native_decide`, 0 external SAT/LRAT checkers.
-- **Standard axioms only:** each of the 107 audited declarations depends only on `[propext, Classical.choice, Quot.sound]`.
-- **50 modules** with targeted Mathlib imports.
+- **Standard axioms only:** each of the 110 audited declarations depends only on `[propext, Classical.choice, Quot.sound]`.
+- **51 modules** with targeted Mathlib imports.
 
 ---
 
@@ -125,6 +125,7 @@ Erdos580.lean (root)
 ├── Erdos580/Order26Spiders.lean             — Three-leaf trees at k = 13, m = 12
 ├── Erdos580/Order26Bicore.lean              — Restoring leaves in two stages
 ├── Erdos580/Order26Five.lean                — Five leaves via both color orientations
+├── Erdos580/Order26Four.lean                — Strict bounds for mixed four-leaf splits
 ├── Erdos580/Order26Path.lean                — Path cores with three leaves of one color
 ├── Erdos580/Quadratic.lean                  — Size inequality and all m ≤ 12
 ├── Erdos580/Order13.lean                    — Necessary cases for m = 13
@@ -157,7 +158,7 @@ lake exe cache get
 # Build the entire library
 lake build
 
-# Audit axioms of all 107 selected declarations
+# Audit axioms of all 110 selected declarations
 lake env lean scripts/verify_axioms.lean
 ```
 

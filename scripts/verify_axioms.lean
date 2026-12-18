@@ -134,3 +134,6 @@ import Erdos580
 #print axioms Erdos580.Order26.no_path_nine
 #print axioms Erdos580.Order26.path_nine_of_39
 #print axioms Erdos580.Order26.erdos_580_fc_path_three
+#print axioms Erdos580.Order26.move_vertex
+#print axioms Erdos580.Order26.four_strict
+#print axioms Erdos580.Order26.four_of_missing

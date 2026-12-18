@@ -56,6 +56,7 @@ def check(trees, k):
     covered = []
     paths = 0
     five = 0
+    four_bounds = Counter()
     four_leaf_cores = Counter()
     patterns = verified_patterns()
     for t in trees:
@@ -88,9 +89,14 @@ def check(trees, k):
         counts[f, e, key] += 1
         if k == 13 and len(ls) == 5:
             five += 1
-        if k == 13 and len(ls) == 4 and len(leaves(core)) == 2:
-            if max(Counter(color[v] for v in ls).values()) >= 3:
+        if k == 13 and len(ls) == 4:
+            majority = max(Counter(color[v] for v in ls).values())
+            if majority >= 3 and len(leaves(core)) == 2:
                 paths += 1
+            else:
+                # FourCases in Order26Four improves the two mixed splits.
+                strict = {2: 37, 3: 41, 4: e}[majority]
+                four_bounds[majority, max(e, strict)] += 1
         if k == 14 and len(ls) == 4:
             if len(leaves(core)) == 2:
                 paths += 1
@@ -103,6 +109,9 @@ def check(trees, k):
         print("  Additional five-leaf trees covered in Lean", five)
     if paths:
         print("  Additional path cores covered in Lean", paths)
+    if four_bounds:
+        print("  Unmatched four-leaf trees by (majority leaves, minimum edges)",
+              sorted(four_bounds.items()))
     if four_leaf_cores:
         print("  Additional four-leaf trees by core", sorted(four_leaf_cores.items()))
     if covered:
