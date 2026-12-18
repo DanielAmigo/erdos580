@@ -4,7 +4,7 @@ open SimpleGraph Erdos580.Bipartite Erdos580.Order13 Erdos580.Order28
 open scoped Classical
 namespace Erdos580.Order26
 
-private lemma assign {U V : Type} [DecidableEq U] [DecidableEq V] [Nonempty V]
+lemma assign {U V : Type} [DecidableEq U] [DecidableEq V] [Nonempty V]
     (S : Finset U) (N : U → Finset V) (hn : ∀ w ∈ S, S.card ≤ (N w).card) :
     ∃ f : U → V, Set.InjOn f S ∧ ∀ w ∈ S, f w ∈ N w := by
   induction S using Finset.induction_on with

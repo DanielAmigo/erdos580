@@ -34,18 +34,20 @@ def arms(tree, degree):
     return tuple(sorted(lengths))
 
 
-def verified_patterns():
-    """Read the actual pattern definitions used in the two Lean modules."""
+def verified_patterns(more=False):
+    """Read the actual pattern definitions in the Lean modules."""
     folder = Path(__file__).resolve().parents[1] / "Erdos580"
     source = (folder / "Order28Data.lean").read_text(encoding="utf-8")
     source += (folder / "Order28Extra.lean").read_text(encoding="utf-8")
+    if more:
+        source += (folder / "Order26More.lean").read_text(encoding="utf-8")
     patterns = {}
     for name, edges in re.findall(r"def (\w+) : Pattern := ⟨9, (.*)⟩", source):
         data = ast.literal_eval(edges)
         if len(data) != 8 or {i for edge in data for i in edge} != set(range(9)):
             raise ValueError(name)
         patterns[canonical(data)] = name
-    if len(patterns) != 8:
+    if len(patterns) != (19 if more else 8):
         raise ValueError(patterns)
     return patterns
 
@@ -56,9 +58,10 @@ def check(trees, k):
     covered = []
     paths = 0
     five = 0
-    four_bounds = Counter()
+    balanced = 0
+    unresolved = []
     four_leaf_cores = Counter()
-    patterns = verified_patterns()
+    patterns = verified_patterns(more=k == 13)
     for t in trees:
         ls = leaves(t)
         if not 3 <= len(ls) <= 5:
@@ -83,6 +86,8 @@ def check(trees, k):
             a, b, d = arms(t, deg)
             if k in (14, 15):
                 covered.append((a, b, d))
+            else:
+                unresolved.append((a, b, d))
         vs = [v for v in range(13) if v not in ls]
         core = [(vs.index(i), vs.index(j)) for i, j in t if i in vs and j in vs]
         key = canonical(core)
@@ -91,27 +96,35 @@ def check(trees, k):
             five += 1
         if k == 13 and len(ls) == 4:
             majority = max(Counter(color[v] for v in ls).values())
-            if majority >= 3 and len(leaves(core)) == 2:
+            if majority == 2:
+                balanced += 1
+            elif len(leaves(core)) == 2:
                 paths += 1
-            else:
-                # FourCases in Order26Four improves the two mixed splits.
-                strict = {2: 37, 3: 41, 4: e}[majority]
-                four_bounds[majority, max(e, strict)] += 1
+            elif key in patterns:
+                name = patterns[key]
+                # FourPattern requires all leaves of one color for N4 and N10.
+                # N10 also needs exactly five vertices of the opposite color.
+                if name in ("N4", "N10") and majority != 4:
+                    continue
+                if name == "N10" and color.count(1 - color[ls[0]]) != 5:
+                    continue
+                four_leaf_cores[name] += 1
         if k == 14 and len(ls) == 4:
             if len(leaves(core)) == 2:
                 paths += 1
             elif key in patterns:
                 four_leaf_cores[patterns[key]] += 1
     survivors = sum(counts.values())
-    remaining = survivors - len(covered) - paths - five - sum(four_leaf_cores.values())
+    remaining = survivors - len(covered) - paths - five - balanced - sum(four_leaf_cores.values())
     print(k, survivors + short, short, survivors, len(counts), remaining)
     if five:
         print("  Additional five-leaf trees covered in Lean", five)
     if paths:
         print("  Additional path cores covered in Lean", paths)
-    if four_bounds:
-        print("  Unmatched four-leaf trees by (majority leaves, minimum edges)",
-              sorted(four_bounds.items()))
+    if balanced:
+        print("  Balanced four-leaf cases covered in Lean", balanced)
+    if unresolved:
+        print("  Unmatched spiders", sorted(unresolved))
     if four_leaf_cores:
         print("  Additional four-leaf trees by core", sorted(four_leaf_cores.items()))
     if covered:

@@ -115,24 +115,19 @@ lemma part_size (T : SimpleGraph (Fin 13)) (s : Fin 13 → Bool) (b : Bool) :
     ext; simp [side,and_comm]
   rw [he,hd,add_comm,Finset.card_sdiff_add_card_inter]
 
-/-- A missing four-leaf tree forces this bipartite structure on the nine internal vertices. -/
-theorem partition_of_missing {n : ℕ} (G : SimpleGraph (Fin n))
-    (hG : n ≤ 2*(Finset.univ.filter (fun v => n ≤ 2*G.degree v)).card)
-    (hn : n/2 = 14) (T : SimpleGraph (Fin 13)) (hT : T.IsTree)
-    (hr : (internal T)ᶜ.card = 4) (hf : ¬T.IsContained G) :
-    (core T).IsTree ∧ ∃ s : Fin 13 → Bool,
+/-- The balanced leaf split fixes both internal color classes independently
+of the host. -/
+theorem partition_of_coloring (T : SimpleGraph (Fin 13)) (hT : T.IsTree)
+    (hr : (internal T)ᶜ.card = 4) (s : Fin 13 → Bool)
+    (hs : ∀ u v, T.Adj u v → s u ≠ s v)
+    (hnum : ((internal T)ᶜ.filter (fun x => s x = false)).card = 2 ∧
+      (side s true).card = 6) :
+    (core T).IsTree ∧
       (core T).IsBipartiteWith (part T s true : Set _) (part T s false : Set _) ∧
       (part T s true).card = 4 ∧ (part T s false).card = 5 ∧
       ((part T s true).filter (fun v => (core T).degree v ≤ 1)).card ≤ 2 ∧
       ((part T s false).filter (fun v => (core T).degree v ≤ 1)).card = 2 ∧
       ∀ v ∈ part T s false, (core T).degree v = 1 ∨ (core T).degree v = 2 := by
-  have hh := residual_of_missing G hG (by omega) T hT hf
-  rw [hn] at hh
-  obtain ⟨s,_,_,hs,_,_,_,_,_,h⟩ := hh
-  have hnum : ((internal T)ᶜ.filter (fun x => s x = false)).card = 2 ∧
-      (side s true).card = 6 := by
-    unfold Residual at h
-    omega
   have hsum : (internal T)ᶜ.card + (internal T).card = 13 := by
     let K := internal T
     change Kᶜ.card + K.card = 13
@@ -153,11 +148,32 @@ theorem partition_of_missing {n : ℕ} (G : SimpleGraph (Fin n))
     · intro u v huv
       have hh := hs u.val v.val huv
       cases hu : s u.val <;> cases hv : s v.val <;> simp [part,hu,hv] at hh ⊢
-  refine ⟨hc,s,bip,?_,hb,?_,five_degrees (core T) hc ?_ _ _ hb bip ?_⟩
+  refine ⟨hc,bip,?_,hb,?_,five_degrees (core T) hc ?_ _ _ hb bip ?_⟩
   · have := part_size T s true
     omega
   · exact (part_leaves T hT s hs true).trans (by change ((internal T)ᶜ.filter (fun x => s x = false)).card ≤ 2; omega)
   · simp [show (internal T).card = 9 by omega]
   · exact (part_leaves T hT s hs false).trans (by change ((internal T)ᶜ.filter (fun x => s x = true)).card ≤ 2; omega)
+
+/-- A missing four-leaf tree forces this bipartite structure on the nine internal vertices. -/
+theorem partition_of_missing {n : ℕ} (G : SimpleGraph (Fin n))
+    (hG : n ≤ 2*(Finset.univ.filter (fun v => n ≤ 2*G.degree v)).card)
+    (hn : n/2 = 14) (T : SimpleGraph (Fin 13)) (hT : T.IsTree)
+    (hr : (internal T)ᶜ.card = 4) (hf : ¬T.IsContained G) :
+    (core T).IsTree ∧ ∃ s : Fin 13 → Bool,
+      (core T).IsBipartiteWith (part T s true : Set _) (part T s false : Set _) ∧
+      (part T s true).card = 4 ∧ (part T s false).card = 5 ∧
+      ((part T s true).filter (fun v => (core T).degree v ≤ 1)).card ≤ 2 ∧
+      ((part T s false).filter (fun v => (core T).degree v ≤ 1)).card = 2 ∧
+      ∀ v ∈ part T s false, (core T).degree v = 1 ∨ (core T).degree v = 2 := by
+  have hh := residual_of_missing G hG (by omega) T hT hf
+  rw [hn] at hh
+  obtain ⟨s,_,_,hs,_,_,_,_,_,h⟩ := hh
+  have hnum : ((internal T)ᶜ.filter (fun x => s x = false)).card = 2 ∧
+      (side s true).card = 6 := by
+    unfold Residual at h
+    omega
+  obtain ⟨hc,h⟩ := partition_of_coloring T hT hr s hs hnum
+  exact ⟨hc,s,h⟩
 
 end Erdos580.Order28

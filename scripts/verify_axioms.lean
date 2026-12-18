@@ -137,3 +137,14 @@ import Erdos580
 #print axioms Erdos580.Order26.move_vertex
 #print axioms Erdos580.Order26.four_strict
 #print axioms Erdos580.Order26.four_of_missing
+#print axioms Erdos580.Order28.partition_of_coloring
+#print axioms Erdos580.Order26Cover.check13_sound
+#print axioms Erdos580.Order26Cover.embed
+#print axioms Erdos580.Order26.extra_vertex
+#print axioms Erdos580.Order26.add_edges
+#print axioms Erdos580.Order26.all_patterns_13
+#print axioms Erdos580.Order26.low_columns
+#print axioms Erdos580.Order26.balanced_impossible
+#print axioms Erdos580.Order26.erdos_580_fc_balanced_four
+#print axioms Erdos580.Order26.other_patterns_13
+#print axioms Erdos580.Order26.erdos_580_fc_four_pattern

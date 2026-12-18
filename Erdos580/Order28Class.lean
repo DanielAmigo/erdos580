@@ -28,7 +28,7 @@ private lemma line_path : (graphOfEdges line).IsContained (pathGraph 9) := by
   exact pathGraph_adj.mpr (.inl (he p hp))
 
 set_option maxHeartbeats 1000000 in
-private lemma targets {V : Type} (C : SimpleGraph V) (t : Fin 9)
+lemma targets {V : Type} (C : SimpleGraph V) (t : Fin 9)
     (h : C.IsContained (graphOfEdges (target t))) :
     C.IsContained (pathGraph 9) ∨
     ∃ p ∈ corePatterns, C.IsContained p.graph := by

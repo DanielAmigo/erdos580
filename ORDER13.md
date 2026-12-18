@@ -304,12 +304,59 @@ therefore embeds the tree, excluding equality.
 The theorem `four_of_missing` gives the following possibilities. The final
 column is an exploratory count after removing the path cases proved above.
 
-| Leaf split | True class size | Internal edges in U | Unmatched types |
+| Leaf split | True class size | Internal edges in U | Types before longest-path certificates |
 |---|---:|---:|---:|
 | 2 + 2 | 6 | 37–45 | 25 |
 | 3 + 1 | 6 | 41–45 | 25 |
 | 4 + 0 | 6 | 44–45 | 4 |
 | 4 + 0 | 5 | 45 | 5 |
+
+## Closing the balanced split at orders 26 and 27
+
+[Order26Balanced.lean](Erdos580/Order26Balanced.lean) proves
+`erdos_580_fc_balanced_four` for every admissible host. Its proof
+uses the same nine internal trees as for orders 28 and 29.
+The color classes of the internal tree depend only on the coloring
+and leaf counts, so the labeling proof applies unchanged.
+
+If a vertex $y$ outside $U$ has at least ten neighbors in $U$, add it
+to $U$. The resulting 14 vertices span at least $37+10=47$ edges,
+enough to find every target. If the embedding uses $y$, its preimage
+has at most two leaf children because these children have the same
+color. At most eight neighbors of $y$ are already in use. Restore those
+children first, then all other leaves using the high degrees in $U$.
+[Order26Extra.lean](Erdos580/Order26Extra.lean) formalizes this step.
+
+Otherwise let $d$ count the vertices outside $U$ with at least six
+neighbors in $U$. There are at most $65+4d$ edges across the cut since
+each of these $d$ vertices has at most nine neighbors there. For $d\ge4$
+the eligible-column bound also gives at most $105-2d$ crossing edges.
+If $e\le38$, the cut has at least 93 edges. The first inequality forces
+$d\ge7$, while the second forces $d\le6$. Hence $e\ge39$.
+
+## Longest-path certificates on 13 vertices
+
+With 39 edges there is a path on at least nine vertices. Label a longest
+path first. For each of its five possible orders, the certificate lists
+edges that individually force the desired tree or a longer path. It
+partitions the remaining possible edges into groups in which each pair
+forces one of those two outcomes. Some certificates split on the presence
+of an edge. In every branch, counting at most one edge per group would
+give fewer than the required number of edges if the target were absent.
+
+[Order26Cover.lean](Erdos580/Order26Cover.lean) proves the checker sound.
+Run `python scripts/generate_order26.py` to reproduce the 95 certificates
+in [Order26Data.lean](Erdos580/Order26Data.lean) and
+[Order26More.lean](Erdos580/Order26More.lean). Lean verifies them with
+`decide +kernel`. Seventeen patterns require 39 edges, N4 requires 44
+and N10 requires 45 for these certificates.
+
+[Order26Patterns.lean](Erdos580/Order26Patterns.lean) proves
+`erdos_580_fc_four_pattern` under the explicit `FourPattern` condition.
+For N4 all four leaves must have one color. For N10 the opposite color
+class must also have size five. The exploration below checks these
+conditions on the unbalanced cases. Exhaustiveness for those cases
+remains to be formalized in Lean.
 
 ## Exploratory enumeration
 
@@ -322,7 +369,7 @@ tree and the lower bound on $e$.
 
 | Host order | After numerical filters | Short arm removed | After both filters | Core and bound pairs | Unmatched by the script |
 |---|---|---|---|---|---|
-| 26–27 | 110 | 5 | 105 | 40 | 66 |
+| 26–27 | 110 | 5 | 105 | 40 | 7 |
 | 28–29 | 37 | 5 | 32 | 16 | 0 |
 | 30–31 | 12 | 5 | 7 | 7 | 0 |
 
@@ -339,5 +386,8 @@ independently of these exploratory counts. The full vertex formulation
 for orders 28 and 29 also requires trees of order 14. For orders 26 and
 27 the 105 preliminary survivors include 20 five-leaf trees and 19
 four-leaf trees with a path core and at least three leaves of a common
-color. After removing those two families, seven spiders and 59 four-leaf
-trees remain unmatched. These counts give no evidence of a counterexample.
+color. The balanced theorem covers 25 further trees. The script matches
+the remaining 34 four-leaf trees to the pattern theorem. Only seven
+spiders remain unmatched, with arm lengths $(2,2,8)$, $(2,3,7)$,
+$(2,4,6)$, $(2,5,5)$, $(3,3,6)$, $(3,4,5)$ and $(4,4,4)$.
+These counts give no evidence of a counterexample.
