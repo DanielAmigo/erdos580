@@ -55,6 +55,7 @@ def check(trees, k):
     short = 0
     covered = []
     paths = 0
+    five = 0
     four_leaf_cores = Counter()
     patterns = verified_patterns()
     for t in trees:
@@ -85,16 +86,24 @@ def check(trees, k):
         core = [(vs.index(i), vs.index(j)) for i, j in t if i in vs and j in vs]
         key = canonical(core)
         counts[f, e, key] += 1
+        if k == 13 and len(ls) == 5:
+            five += 1
+        if k == 13 and len(ls) == 4 and len(leaves(core)) == 2:
+            if max(Counter(color[v] for v in ls).values()) >= 3:
+                paths += 1
         if k == 14 and len(ls) == 4:
             if len(leaves(core)) == 2:
                 paths += 1
             elif key in patterns:
                 four_leaf_cores[patterns[key]] += 1
     survivors = sum(counts.values())
-    remaining = survivors - len(covered) - paths - sum(four_leaf_cores.values())
+    remaining = survivors - len(covered) - paths - five - sum(four_leaf_cores.values())
     print(k, survivors + short, short, survivors, len(counts), remaining)
+    if five:
+        print("  Additional five-leaf trees covered in Lean", five)
     if paths:
         print("  Additional path cores covered in Lean", paths)
+    if four_leaf_cores:
         print("  Additional four-leaf trees by core", sorted(four_leaf_cores.items()))
     if covered:
         print("  Additional spiders covered in Lean", sorted(covered))

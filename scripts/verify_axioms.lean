@@ -126,3 +126,11 @@ import Erdos580
 #print axioms Erdos580.Order28.Label.sound
 #print axioms Erdos580.Order28.classify_core
 #print axioms Erdos580.Order28.erdos_580_fc_tree_le_13
+#print axioms Erdos580.Order26.no_core
+#print axioms Erdos580.Order26.eligible_bound
+#print axioms Erdos580.Order26.degree_layers
+#print axioms Erdos580.Order26.five_impossible
+#print axioms Erdos580.Order26.erdos_580_fc_five_leaves
+#print axioms Erdos580.Order26.no_path_nine
+#print axioms Erdos580.Order26.path_nine_of_39
+#print axioms Erdos580.Order26.erdos_580_fc_path_three

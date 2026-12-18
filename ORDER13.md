@@ -235,6 +235,51 @@ with `decide +kernel`. [Order28Class.lean](Erdos580/Order28Class.lean)
 combines exhaustiveness and soundness with the embedding results for
 the nine targets and the earlier spider theorem.
 
+## Five leaves for orders 26 and 27
+
+[Order26Bicore.lean](Erdos580/Order26Bicore.lean) gives a stronger test
+for embedding the internal tree across the cut. Let the original true
+class have size $p$ and let the internal color classes have sizes $a+1$
+and $b+1$. Write $E_p$ for the vertices outside $U$ with at least $p$
+neighbors in $U$. Embed the internal tree with its true class in $U$
+and its false class in $E_p$. Every missing true leaf can be restored
+inside $U$ because its parent has at least $p$ neighbors there and at
+most $p-1$ of them have been used. Restore the remaining leaves using
+the full degree of their parents in $U$.
+
+Consequently, if the tree is absent and $d_p=|E_p|\ge b$, rectangular
+peeling bounds the cut size $c$ by
+
+$$c\le 13b+a d_p-ab+(p-1)(13-d_p).$$
+
+For five leaves the preliminary reduction forces $e=39$ and $c=91$.
+The two orientations give $(p,a,b)=(7,4,2)$ and $(6,2,4)$.
+The bounds are $91\le96-2d_7$ and $91\le109-3d_6$, hence
+$d_7\le2$ and $d_6\le6$. These conclusions also hold when $d_p<b$.
+Counting the contributions of degrees up to five, six, and at least
+seven gives
+
+$$c\le65+d_6+7d_7\le85,$$
+
+a contradiction. [Order26Five.lean](Erdos580/Order26Five.lean) proves
+this argument and combines it with the other orders in
+`erdos_580_fc_five_leaves`.
+
+## Path cores for orders 26 and 27
+
+[Order26Path.lean](Erdos580/Order26Path.lean) proves that a graph on
+13 vertices with at least 39 edges contains a path on nine vertices.
+In a connected graph, adding a universal vertex gives a two-connected
+graph. Any cycle of length at least ten in this graph yields the path.
+Kopylov's bound handles the case of shorter cycles. For disconnected
+graphs, induction on the components gives the sharp upper bound of
+38 edges, attained by disjoint cliques of sizes eight and five.
+
+Three leaves of a common color force at least 39 edges in $U$ by
+the preliminary reduction. This settles every such tree whose internal
+tree embeds into the nine-vertex path. The theorem
+`erdos_580_fc_path_three` applies to every admissible host order.
+
 ## Exploratory enumeration
 
 Run `python scripts/check_order13.py` from the repository root. The script
@@ -246,7 +291,7 @@ tree and the lower bound on $e$.
 
 | Host order | After numerical filters | Short arm removed | After both filters | Core and bound pairs | Unmatched by the script |
 |---|---|---|---|---|---|
-| 26–27 | 110 | 5 | 105 | 40 | 105 |
+| 26–27 | 110 | 5 | 105 | 40 | 66 |
 | 28–29 | 37 | 5 | 32 | 16 | 0 |
 | 30–31 | 12 | 5 | 7 | 7 | 0 |
 
@@ -261,5 +306,7 @@ The other 19 match the eight patterns below.
 Lean covers every tree through order 13 for hosts of order at least 28
 independently of these exploratory counts. The full vertex formulation
 for orders 28 and 29 also requires trees of order 14. For orders 26 and
-27 the 105 unmatched tree types are candidates for further reductions.
-Passing these filters gives no evidence that a counterexample exists.
+27 the 105 preliminary survivors include 20 five-leaf trees and 19
+four-leaf trees with a path core and at least three leaves of a common
+color. After removing those two families, seven spiders and 59 four-leaf
+trees remain unmatched. These counts give no evidence of a counterexample.
