@@ -33,7 +33,7 @@ private lemma arithmetic {k m f r p q : ℕ} (hm : m ≤ k) (hf : 7 ≤ f)
   nlinarith only [loss,diff,congrArg (fun x : ℤ => x * k) hs,
     congrArg (fun x : ℤ => (x-4)^2) hsum]
 
-private lemma partition {m : ℕ} (S : Finset (Fin m)) (b : Fin m → Bool) :
+lemma color_partition {m : ℕ} (S : Finset (Fin m)) (b : Fin m → Bool) :
     (S.filter (fun x => b x = true)).card + (S.filter (fun x => b x = false)).card = S.card := by
   have hd : Disjoint (S.filter (fun x => b x = true)) (S.filter (fun x => b x = false)) := by
     rw [Finset.disjoint_left]
@@ -44,7 +44,7 @@ private lemma partition {m : ℕ} (S : Finset (Fin m)) (b : Fin m → Bool) :
   ext x
   cases h : b x <;> simp [h]
 
-private lemma part_bound {m : ℕ} (T : SimpleGraph (Fin m)) (hT : T.IsTree)
+lemma color_part_bound {m : ℕ} (T : SimpleGraph (Fin m)) (hT : T.IsTree)
     (K : Finset (Fin m)) (hK : K = Finset.univ.filter (fun v => 2 ≤ T.degree v))
     (hl : ∀ x ∉ K, T.degree x = 1) (S : Finset (Fin m))
     (hs : ∑ x ∈ S, T.degree x = T.edgeFinset.card) :
@@ -98,7 +98,7 @@ private theorem size_or_thirteen {n m : ℕ} (G : SimpleGraph (Fin n))
   obtain ⟨b,hb⟩ := Infinite.tree_bipartition T hT
   have hex : ∃ s : Fin m → Bool, (∀ u v, T.Adj u v → s u ≠ s v) ∧
       2 ≤ (L.filter (fun x => s x = false)).card := by
-    have h := partition L b
+    have h := color_partition L b
     by_cases h2 : 2 ≤ (L.filter (fun x => b x = false)).card
     · exact ⟨b,hb,h2⟩
     refine ⟨fun x => !(b x), fun u v huv he => hb u v huv (by simpa using congrArg Bool.not he), ?_⟩
@@ -119,9 +119,9 @@ private theorem size_or_thirteen {n m : ℕ} (G : SimpleGraph (Fin n))
       cases hu : s u <;> cases hv : s v <;> simp [A,B,hu,hv] at hh ⊢
   have ha := SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges (s := A) (t := B) bip
   have hb' := SimpleGraph.isBipartiteWith_sum_degrees_eq_card_edges' (s := A) (t := B) bip
-  have ha' := part_bound T hT K rfl hl A ha
-  have hb'' := part_bound T hT K rfl hl B hb'
-  have hab : A.card + B.card = m := by simpa [A,B] using partition Finset.univ s
+  have ha' := color_part_bound T hT K rfl hl A ha
+  have hb'' := color_part_bound T hT K rfl hl B hb'
+  have hab : A.card + B.card = m := by simpa [A,B] using color_partition Finset.univ s
   have hq := Finset.card_sdiff_add_card_eq_card hsub
   have hbl : (B \ K).card ≤ L.card := Finset.card_le_card fun x hx =>
     Finset.mem_compl.mpr (Finset.mem_sdiff.mp hx).2

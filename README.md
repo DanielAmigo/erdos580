@@ -3,8 +3,8 @@
 A **Lean 4** (`v4.33.1` + Mathlib `v4.33.1`) formalization of the vertex form of **Erdős Problem #580** for **every tree on at most 12 vertices, for all admissible host orders**. This includes all 987 tree types through order 12 and implies the conjecture for all $n \le 25$. A quadratic size bound and structural results cover further infinite families.
 
 - **100% Lean 4 kernel verified:** 0 `sorry`, 0 `native_decide`, 0 external SAT/LRAT checkers.
-- **Standard axioms only:** each of the 61 audited declarations depends only on `[propext, Classical.choice, Quot.sound]`.
-- **26 modules** with targeted Mathlib imports.
+- **Standard axioms only:** each of the 67 audited declarations depends only on `[propext, Classical.choice, Quot.sound]`.
+- **27 modules** with targeted Mathlib imports.
 
 ---
 
@@ -31,6 +31,8 @@ Write $k=\lfloor n/2\rfloor$ and let $m$ be the number of vertices of the tree. 
 | $8km < 4k(k+9)+(m-2)(m-6)$ for $m\ge 7$ | `Erdos580.Quadratic.erdos_580_fc_quadratic` |
 
 For $n=26,27$, this settles all $m\le12$. The remaining tree order for those hosts is $m=13$. See the [derivation and the case $k=13$](SIZE_BOUND.md).
+
+For $m=13$ with $r$ leaves, `Erdos580.Order13.erdos_580_fc_order13` proves containment if $r\le2$ or $k+r\ge19$. Thus all trees through order 13 are covered for $n\ge32$. See the [12 necessary cases and exploratory counts](ORDER13.md).
 
 ### 1. Classical Extremal Graph Theory Building Blocks
 
@@ -120,6 +122,7 @@ Erdos580.lean (root)
 │   └── Order25Data, Order25Embed             — 66 certificates and core embeddings
 ├── Erdos580/Order26Spiders.lean             — Three-leaf trees at k = 13, m = 12
 ├── Erdos580/Quadratic.lean                  — Size inequality and all m ≤ 12
+├── Erdos580/Order13.lean                    — Necessary cases for m = 13
 └── Erdos580/Erdos548TreeBound.lean          (1256 lines)  — Erdős–Sós (ported from tadamcz/erdos548)
 ```
 
@@ -136,7 +139,7 @@ lake exe cache get
 # Build the entire library
 lake build
 
-# Audit axioms of all 61 selected declarations
+# Audit axioms of all 67 selected declarations
 lake env lean scripts/verify_axioms.lean
 ```
 

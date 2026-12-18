@@ -82,3 +82,11 @@ import Erdos580
 #print axioms Erdos580.Quadratic.erdos_580_fc_quadratic
 #print axioms Erdos580.Quadratic.erdos_580_fc_tree_le_11
 #print axioms Erdos580.Quadratic.erdos_580_fc_tree_le_12
+#print axioms Erdos580.Quadratic.color_partition
+#print axioms Erdos580.Quadratic.color_part_bound
+
+-- Trees of order thirteen
+#print axioms Erdos580.Order13.residual_of_missing
+#print axioms Erdos580.Order13.long_arms_of_missing
+#print axioms Erdos580.Order13.erdos_580_fc_order13
+#print axioms Erdos580.Order13.erdos_580_fc_tree_le_13
