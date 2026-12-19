@@ -1,5 +1,9 @@
 # Trees on 13 vertices
 
+[Order27.lean](Erdos580/Order27.lean) completes the proof for all admissible
+host sizes in `Erdos580.Order27.erdos_580_fc_tree_le_13`. The reductions below
+are presented in the order they were proved.
+
 [Order13.lean](Erdos580/Order13.lean) works under the vertex formulation of #580.
 Write $k=\lfloor n/2\rfloor\ge13$ and let $r$ be the number of leaves of the tree.
 The theorem `erdos_580_fc_order13` proves containment if $r\le2$ or $k+r\ge19$.
@@ -412,6 +416,48 @@ At least seven must meet the cycle. Each of the five remaining vertices
 of $L$ therefore has at least seven neighbors in $L$, all on the cycle.
 This forces at least $35+8=43$ edges, a contradiction.
 
+## Closing the seven spiders with one chord
+
+The proof combines two ideas from recent computational work. Section 4 of
+[the orders 32 and 33 manuscript](https://github.com/jagaroth-andromeda/erdos580/blob/9d03c831b8d6aae85d09c3285911ede991d15c07/Erdos580_32_33.tex)
+uses a cycle containing every selected high vertex. The marked extension
+in [Target35, section 5](https://github.com/bmr3/Erdos580Public/blob/0f1078ed2/target35/Target35_public.tex)
+reserves places for leaves at low vertices. For these seven spiders the
+counts on the two open arcs suffice. No shortest-cycle assumption or
+enumeration of gap patterns enters this argument.
+
+[HighCycle.lean](Erdos580/HighCycle.lean) proves that a set $L$ of at
+least three vertices lies on one simple cycle if every nonadjacent pair
+in $L$ has degree sum at least the graph order. Add missing edges inside
+$L$ and then undo them. If a cycle uses the edge being removed, its
+remaining path closes through a common outside neighbor or by reversing
+a segment of the path. In the normalized host every selected vertex has
+degree 13, so the lemma applies even when $H[L]$ has only short cycles.
+
+Choose a vertex $x$ with at least six neighbors in $L$, using
+$2e \ge 72 > 13\cdot5$. For $(4,4,4)$ use $2e \ge 80 > 13\cdot6$
+to get seven. Start the cycle at $x$. Number the other high vertices
+from 1 through 12 along it. A chord from $x$ to the high vertex of rank
+$r$ leaves $r-1$ and $12-r$ high vertices on the open arcs. For sorted
+arms $a,b,d$ with sum 12, we need $r-1\ge a-1$ and $12-r\ge b+d-3$.
+Thus $a\le r\le a+3$, and we may reverse the cycle.
+
+| $a$ | Usable ranks in either direction | Excluded ranks |
+|---|---|---|
+| 2 | 2–5 and 8–11 | 1, 6, 7, 12 |
+| 3 | 3–10 | 1, 2, 11, 12 |
+| 4 | 4–9 | 1, 2, 3, 10, 11, 12 |
+
+In every case $x$ has more high neighbors than excluded ranks.
+[SpiderChord.lean](Erdos580/SpiderChord.lean) places the first arm
+forward from $x$, the second across the chord and then forward, and the
+third backwards from $x$. The first open arc needs $a-1$ internal
+vertices. The other needs $(b-2)+(d-1)$ because the far chord endpoint
+already belongs to the second arm. If a final parent is low, its position
+does not count toward the high-vertex quota. This leaves an extra position
+to receive its leaf. [MarkedSpider.lean](Erdos580/MarkedSpider.lean)
+handles these reserved positions before restoring the other leaves greedily.
+
 ## Exploratory enumeration
 
 Run `python scripts/check_order13.py` from the repository root. The script
@@ -444,4 +490,4 @@ color. The balanced theorem covers 25 further trees. The script matches
 the remaining 34 four-leaf trees to the pattern theorem. Only seven
 spiders remain unmatched, with arm lengths $(2,2,8)$, $(2,3,7)$,
 $(2,4,6)$, $(2,5,5)$, $(3,3,6)$, $(3,4,5)$ and $(4,4,4)$.
-These counts give no evidence of a counterexample.
+The one-chord theorem above covers all seven outside the enumeration.

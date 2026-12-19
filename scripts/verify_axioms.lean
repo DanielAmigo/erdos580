@@ -164,3 +164,13 @@ import Erdos580
 #print axioms Erdos580.Order26.sparse_of_missing
 #print axioms Erdos580.Order26.no_long_cycle_three
 #print axioms Erdos580.Order26.no_long_cycle_two
+
+-- Covering cycles and the last seven spiders
+#print axioms Erdos580.HighCycle.ore_cover
+#print axioms Erdos580.HighCycle.shortest_high_cycle
+#print axioms Erdos580.HighCycle.embed_reserved
+#print axioms Erdos580.HighCycle.spider_of_chord
+#print axioms Erdos580.HighCycle.order13_spider
+#print axioms Erdos580.Order27.erdos_580_fc_tree_le_13
+#print axioms Erdos580.Order27.erdos_580_fc_le_27
+#print axioms Erdos580.Order27.erdos_580_le_27
