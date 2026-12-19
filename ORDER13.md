@@ -378,6 +378,40 @@ The theorem `remaining_spiders` reduces a missing tree through order 13
 on a host of order at least 26 to three arms of lengths
 $2\le a\le b\le d$ with $a+b+d=12$ on a host of order 26 or 27.
 
+## Seven spiders for orders 26 and 27
+
+In the normalized graph on 26 vertices, let $L$ be the 13 selected vertices
+of degree 13. Write $e$ for the number of edges inside $L$.
+[Order26Ten.lean](Erdos580/Order26Ten.lean) applies Kopylov's bound to the
+cone over a connected graph and handles disconnected graphs by induction.
+A graph on 13 vertices without a ten-vertex path has at most 42 edges.
+Two disjoint cliques of orders nine and four attain this bound.
+
+For $e \ge 43$, a longest path in $L$ has 10, 11, 12 or 13 vertices.
+For each of the seven spiders, deleting its three leaves gives a ten-vertex
+tree. The 28 certificates in Order26ArmsA and Order26ArmsB use the verified
+longest-path checker to force these trees. Regenerate the data with
+`python scripts/generate_spider_cores.py`. The kernel checks the witnesses.
+[Order26Dense.lean](Erdos580/Order26Dense.lean) maps the three arms into
+each pattern and extends the leaves. Thus `sparse_of_missing` gives
+$36 \le e \le 42$. When all arms are even, the leaves share a color,
+which raises the lower bound to 40.
+
+For a two-edge arm, `no_long_cycle_two` excludes cycles on 9 through 12
+vertices by the proper cycle embedding lemma. A Hamiltonian cycle would
+force the cut to have at most 78 edges.
+
+For a three-edge arm, [Order26Three.lean](Erdos580/Order26Three.lean)
+also rules out cycles of length at least eight in $L$ if the spider is
+missing. A cycle of length at least nine would allow at most 78 edges
+across the cut, which has $169-2e \ge 85$ edges. For an eight-cycle,
+suppose no two-step path leaves the cycle and ends in $L$ outside it.
+Each outside vertex in the complement of $L$ then meets at most eight
+vertices of $L$ if it meets the cycle and at most five otherwise.
+At least seven must meet the cycle. Each of the five remaining vertices
+of $L$ therefore has at least seven neighbors in $L$, all on the cycle.
+This forces at least $35+8=43$ edges, a contradiction.
+
 ## Exploratory enumeration
 
 Run `python scripts/check_order13.py` from the repository root. The script

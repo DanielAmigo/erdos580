@@ -3,8 +3,8 @@
 A **Lean 4** (`v4.33.1` + Mathlib `v4.33.1`) formalization of the vertex form of **Erdős Problem #580** for **every tree on at most 12 vertices, for all admissible host orders**. This includes all 987 tree types through order 12 and implies the conjecture for all $n \le 25$. A quadratic size bound and structural results cover further infinite families.
 
 - **100% Lean 4 kernel verified:** 0 `sorry`, 0 `native_decide`, 0 external SAT/LRAT checkers.
-- **Standard axioms only:** each of the 130 audited declarations depends only on `[propext, Classical.choice, Quot.sound]`.
-- **60 modules** with targeted Mathlib imports.
+- **Standard axioms only:** each of the 137 audited declarations depends only on `[propext, Classical.choice, Quot.sound]`.
+- **65 modules** with targeted Mathlib imports.
 
 ---
 
@@ -34,7 +34,7 @@ For $n=26,27$, this settles all $m\le12$. The remaining tree order for those hos
 
 For $m=13$ with $r$ leaves, `Erdos580.Order13.erdos_580_fc_order13` proves containment if $r\le2$ or $k+r\ge19$. [Order28Class.lean](Erdos580/Order28Class.lean) proves **all trees through order 13 for $n\ge28$** in `Erdos580.Order28.erdos_580_fc_tree_le_13`. The kernel checks the complete classification of four-leaf cores and all nine target embeddings.
 
-For $m=13$ the only remaining admissible host orders here are 26 and 27. [Order26Five.lean](Erdos580/Order26Five.lean) covers all trees with at least five leaves. [Order26Path.lean](Erdos580/Order26Path.lean) also covers trees whose internal vertices embed into a nine-vertex path and whose leaves include three of one color. [Order26Balanced.lean](Erdos580/Order26Balanced.lean) covers the entire $2+2$ leaf split. [Order26Class.lean](Erdos580/Order26Class.lean) completes **all four-leaf trees** and reduces the remaining cases in Lean to seven spiders. For $n=28,29$ the full conjecture also requires $m=14$. See the [proof outline and exploratory counts](ORDER13.md).
+For $m=13$ the only remaining admissible host orders here are 26 and 27. [Order26Five.lean](Erdos580/Order26Five.lean) covers all trees with at least five leaves. [Order26Path.lean](Erdos580/Order26Path.lean) also covers trees whose internal vertices embed into a nine-vertex path and whose leaves include three of one color. [Order26Balanced.lean](Erdos580/Order26Balanced.lean) covers the entire $2+2$ leaf split. [Order26Class.lean](Erdos580/Order26Class.lean) completes **all four-leaf trees** and reduces the remaining cases in Lean to seven spiders. [Order26Dense.lean](Erdos580/Order26Dense.lean) restricts a normalized counterexample to **36–42 edges** among its 13 high vertices, or **40–42** when all arms have even length. For $n=28,29$ the full conjecture also requires $m=14$. See the [proof outline and exploratory counts](ORDER13.md).
 
 ### 1. Classical Extremal Graph Theory Building Blocks
 
@@ -132,6 +132,10 @@ Erdos580.lean (root)
 ├── Erdos580/Order26Patterns.lean            — Sufficient conditions for four-leaf cores
 ├── Erdos580/TreeCatalog.lean                — Leaf insertion and verification of TreeCatalogData
 ├── Erdos580/Order26Class.lean               — All four-leaf trees and reduction to seven spiders
+├── Erdos580/Order26Ten.lean                 — Ten-vertex paths from 43 edges
+├── Erdos580/Order26Arms{A,B}.lean           — Certificates for seven spider cores
+├── Erdos580/Order26Dense.lean               — Edge bounds for a missing spider
+├── Erdos580/Order26Three.lean               — Cycle bounds for arms of length two or three
 ├── Erdos580/Order26Path.lean                — Path cores with three leaves of one color
 ├── Erdos580/Quadratic.lean                  — Size inequality and all m ≤ 12
 ├── Erdos580/Order13.lean                    — Necessary cases for m = 13
@@ -164,7 +168,7 @@ lake exe cache get
 # Build the entire library
 lake build
 
-# Audit axioms of all 130 selected declarations
+# Audit axioms of all 137 selected declarations
 lake env lean scripts/verify_axioms.lean
 ```
 

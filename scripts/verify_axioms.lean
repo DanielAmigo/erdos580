@@ -157,3 +157,10 @@ import Erdos580
 #print axioms Erdos580.Order26.classify_four
 #print axioms Erdos580.Order26.erdos_580_fc_four_leaves
 #print axioms Erdos580.Order26.remaining_spiders
+#print axioms Erdos580.Order26.no_path_ten
+#print axioms Erdos580.Order26.path_ten_of_43
+#print axioms Erdos580.Order26.embed_ten
+#print axioms Erdos580.Order26.dense_spiders
+#print axioms Erdos580.Order26.sparse_of_missing
+#print axioms Erdos580.Order26.no_long_cycle_three
+#print axioms Erdos580.Order26.no_long_cycle_two
