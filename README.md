@@ -1,10 +1,10 @@
 # Erdős Problem #580 (Loebl–Komlós–Sós Conjecture) in Lean 4
 
-A **Lean 4** (`v4.33.1` + Mathlib `v4.33.1`) formalization of the vertex form of **Erdős Problem #580** for **every tree on at most 13 vertices, for all admissible host orders**. This includes all 2,288 tree types through order 13 and implies the conjecture for all $n \le 27$. A quadratic size bound and structural results cover further infinite families.
+A **Lean 4** (`v4.33.1` + Mathlib `v4.33.1`) formalization of the vertex form of **Erdős Problem #580** for **every tree on at most 13 vertices, for all admissible host orders**. This includes all 2,288 tree types through order 13 and implies the conjecture for all $n \le 27$. For **trees of order 14**, the [remaining cases](ORDER14.md) have exactly four leaves and host order 28 through 33. A quadratic size bound and structural results cover further infinite families.
 
 - **100% Lean 4 kernel verified:** 0 `sorry`, 0 `native_decide`, 0 external SAT/LRAT checkers.
-- **Standard axioms only:** each of the 145 audited declarations depends only on `[propext, Classical.choice, Quot.sound]`.
-- **69 modules** with targeted Mathlib imports.
+- **Standard axioms only:** each of the 161 audited declarations depends only on `[propext, Classical.choice, Quot.sound]`.
+- **74 modules** with targeted Mathlib imports.
 
 ---
 
@@ -27,6 +27,8 @@ Write $k=\lfloor n/2\rfloor$ and let $m$ be the number of vertices of the tree. 
 
 | Sufficient condition | Lean theorem |
 |---|---|
+| $m = 14$ and $n \ge 34$ | [`Erdos580.Order14.erdos_580_fc_tree_le_14`](Erdos580/Order14.lean) |
+| $m \le 14$ and the tree has a number of leaves different from four | [`Erdos580.Order14.erdos_580_fc_tree_le_14_ne_four`](Erdos580/Order14Four.lean) |
 | $m\le 13$ | [`Erdos580.Order27.erdos_580_fc_tree_le_13`](Erdos580/Order27.lean) |
 | $m\le 12$ | `Erdos580.Quadratic.erdos_580_fc_tree_le_12` |
 | $8km < 4k(k+9)+(m-2)(m-6)$ for $m\ge 7$ | `Erdos580.Quadratic.erdos_580_fc_quadratic` |
@@ -142,6 +144,11 @@ Erdos580.lean (root)
 ├── Erdos580/HighCycle.lean                  — Ore closure for a prescribed set
 ├── Erdos580/MarkedSpider.lean               — Reserve leaves at low parents
 ├── Erdos580/SpiderChord.lean                — Embed three arms on two arcs and a chord
+├── Erdos580/ChordRank.lean                  — Selecting a chord by the number of high vertices on each arc
+├── Erdos580/Order14.lean                    — Necessary cases at tree order 14
+├── Erdos580/Order14Spiders.lean             — All three-leaf trees at order 14
+├── Erdos580/Order14Five.lean                — Five leaves and a two-vertex exchange
+├── Erdos580/Order14Four.lean                — Reduction to four leaves
 ├── Erdos580/Order27.lean                    — All trees through order 13 and all hosts through 27
 ├── Erdos580/Order26Path.lean                — Path cores with three leaves of one color
 ├── Erdos580/Quadratic.lean                  — Size inequality and all m ≤ 12
@@ -175,11 +182,11 @@ lake exe cache get
 # Build the entire library
 lake build
 
-# Audit axioms of all 145 selected declarations
+# Audit axioms of all 161 selected declarations
 lake env lean scripts/verify_axioms.lean
 ```
 
-`scripts/verify_axioms.lean` prints **only** `[propext, Classical.choice, Quot.sound]` for every theorem (no `sorryAx`, no `Lean.ofReduceBool`, no `Lean.trustCompiler`).
+`scripts/verify_axioms.lean` prints a subset of `[propext, Classical.choice, Quot.sound]` for every audited declaration (no `sorryAx`, no `Lean.ofReduceBool`, no `Lean.trustCompiler`).
 
 ---
 
@@ -210,7 +217,7 @@ lake build Erdos580.Order25
 
 ## Roadmap
 
-1. Extend the covering-cycle argument to trees of order 14 for hosts of orders 28 and 29.
+1. Settle the remaining four-leaf trees of order 14 for hosts of orders 28 through 33.
 2. Formalize [Soffer (2000)](https://doi.org/10.1016/S0012-365X(99)00316-7) for the general Loebl–Komlós–Sós conjecture on graphs of girth at least seven.
 3. Explore upstreaming `ErdosGallaiCycles` to Mathlib.
 

@@ -29,3 +29,4 @@ import Erdos580.Order26Patterns
 import Erdos580.Order26Class
 import Erdos580.Order26Three
 import Erdos580.Order27
+import Erdos580.Order14Four

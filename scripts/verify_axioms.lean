@@ -174,3 +174,21 @@ import Erdos580
 #print axioms Erdos580.Order27.erdos_580_fc_tree_le_13
 #print axioms Erdos580.Order27.erdos_580_fc_le_27
 #print axioms Erdos580.Order27.erdos_580_le_27
+
+-- Order fourteen
+#print axioms Erdos580.HighCycle.spider_of_rank
+#print axioms Erdos580.Order14.residual_of_missing
+#print axioms Erdos580.Order14.long_arms_of_missing
+#print axioms Erdos580.Order14.three_of_missing
+#print axioms Erdos580.Order14.erdos_580_fc_tree_le_14
+#print axioms Erdos580.Order14.embed445
+#print axioms Erdos580.Order14.erdos_580_fc_three_leaves
+#print axioms Erdos580.Order14.remaining
+#print axioms Erdos580.Order14.no_core
+#print axioms Erdos580.Order14.eligible_bound
+#print axioms Erdos580.Order14.column_cap
+#print axioms Erdos580.Order14.five_bounds
+#print axioms Erdos580.Order14.tight_embed
+#print axioms Erdos580.Order14.erdos_580_fc_five_leaves
+#print axioms Erdos580.Order14.remaining_four
+#print axioms Erdos580.Order14.erdos_580_fc_tree_le_14_ne_four
